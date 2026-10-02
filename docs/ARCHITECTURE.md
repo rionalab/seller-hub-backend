@@ -1,16 +1,16 @@
 # Architecture
 
 ## Default dan batas
-Target .NET 10, Controllers, modular monolith awal, feature-based Vertical Slice. Ini standar starter; belum ada kode runtime atau paket terpasang.
+Target .NET 10, Controllers, modular monolith awal, feature-based Vertical Slice. Runtime tersedia di src/Puva.Backend.Api; keputusan bootstrap ada di adr/0001-backend-foundation.md. Paket dipin melalui csproj dan packages.lock.json.
 Pisahkan microservice hanya jika ada kebutuhan batas domain, ownership, scaling, atau deployment yang nyata. Jangan membuat layanan baru otomatis.
 
 ## Struktur kode saat implementasi
-- src/Backend.Api/Features/{Feature}/{Operation}/: request, response, validator bila dipakai, UseCase.
-- src/Backend.Api/Features/{Feature}/: controller, domain entities/value objects dan repository abstraction milik feature.
-- src/Backend.Api/Infrastructure/: implementasi repository Dapper, connection factory, integrasi eksternal.
-- src/Backend.Api/Common/: ApiResponse, AppMessages, exception middleware dan utilitas lintas feature yang benar-benar diperlukan.
+- src/Puva.Backend.Api/Features/{Feature}/{Operation}/: request, response, validator bila dipakai, UseCase.
+- src/Puva.Backend.Api/Features/{Feature}/: controller, domain entities/value objects dan repository abstraction milik feature.
+- src/Puva.Backend.Api/Infrastructure/: implementasi repository Dapper, connection factory, integrasi eksternal.
+- src/Puva.Backend.Api/Common/: ApiResponse, AppMessages, exception handler dan utilitas lintas feature.
 - database/: schema dan stored procedure berversi.
-- tests/Backend.UnitTests/ dan tests/Backend.IntegrationTests/.
+- tests/Puva.Backend.IntegrationTests/: HTTP/JWT tests; persistence diganti fixture, bukan bukti integrasi DB.
 
 Mulai satu proyek API; folder tidak harus menjadi assembly. Domain tidak bergantung pada ASP.NET, Dapper, atau SQL client. UseCase bergantung pada abstraction repository; Infrastructure mengimplementasikannya. Controller memanggil UseCase; Program.cs menjadi composition root. Jangan memanggil satu controller dari controller lain.
 
@@ -20,10 +20,10 @@ Gunakan domain behavior untuk invariant bisnis yang nyata; jangan membuat aggreg
 Gunakan ExecuteAsync pada UseCase. Tanpa MediatR dan EF Core. Dapper memakai parameter dan CommandType.StoredProcedure; token diteruskan melalui CommandDefinition.
 
 ## Keputusan terbuka
-- Validator: pilih validasi eksplisit atau FluentValidation ketika bootstrap runtime; jangan memasang library diam-diam.
-- Authentication: tentukan identity provider serta bearer/cookie melalui ADR; jangan menyediakan token palsu atau bypass.
+- Validator: validasi eksplisit/MVC dipilih untuk bootstrap; FluentValidation ditambahkan saat feature input memerlukannya.
+- Authentication: external OIDC/JWT bearer; provider konkret harus dikonfigurasi. Lihat ADR 0001.
 - API versioning: konvensi /api/v1 siap; library dan kebijakan migrasi dipilih saat dibutuhkan.
-- Logging, audit table, SignalR, caching, OpenAPI client generation: implementasikan berdasarkan kebutuhan proyek, belum tersedia dalam starter.
+- Logging terstruktur dan OpenAPI tersedia. Audit table, SignalR, caching dan client generation menunggu kebutuhan produk.
 - Paket dan SDK: verifikasi kompatibilitas serta pin versi saat implementasi runtime.
 
 ## Transaksi dan performa

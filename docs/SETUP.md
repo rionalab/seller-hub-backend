@@ -1,6 +1,6 @@
 # Menggunakan Starter
 
-Starter ini berisi setup AI, belum merupakan aplikasi .NET yang bisa dijalankan.
+Repo turunan ini sudah memiliki runtime .NET 10. Ikuti README.md untuk menjalankan aplikasi. Langkah berikut disimpan sebagai panduan adopsi starter ke proyek lain; status saat ini ada di TODO.md dan SECURITY-REVIEW.md.
 
 1. Gunakan repository ini sebagai sumber template untuk repo proyek baru; jangan membawa history atau domain proyek lama jika tidak diperlukan.
 2. Salin docs/PRODUCT.template.md menjadi docs/PRODUCT.md dan isi kebutuhan produk.

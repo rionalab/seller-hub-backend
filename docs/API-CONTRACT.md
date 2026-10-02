@@ -26,3 +26,16 @@ SP menerima offset/limit atau start/length yang dipetakan oleh repository.
 ## Kontrak feature
 Saat endpoint pertama dibuat, catat method/path, autentikasi/policy, request, response, status, contoh serta aturan validasi. Template starter bukan daftar endpoint yang sudah berjalan.
 OpenAPI harus mengikuti implementasi; regenerate client ketika kontrak berubah. Perubahan breaking memerlukan strategi kompatibilitas/versioning.
+
+## Implemented base endpoints
+- GET /health: anonymous liveness, no body or query parameters. 200 envelope with data { status: "healthy" }. Does not test dependencies.
+- GET /api/v1/system-checks: Authorization: Bearer <access-token>, Accept: application/json, no body/query/path parameters. JWT must come from configured issuer/audience and contain backend.read in the space-delimited scope claim.
+- 200: { "success": true, "message": "Request completed.", "data": { "status": "healthy", "checkedAtUtc": "2026-10-02T00:00:00Z" }, "errors": [], "traceId": "<request-trace>" }.
+- Failure: data null, success false, safe message, errors [] and traceId. 401 invalid/missing token; 403 missing scope; 429 global request budget exhausted; 500 unexpected/database failure.
+- Authenticated unknown routes return 404 envelope. Missing authentication on unrecognized routes is rejected by fallback authorization.
+- GET /openapi/v1.json: development only, anonymous. The checked-in docs/openapi.json is generated from HTTP metadata. Authentication requirements are specified here and in the Postman collection; no automatic bearer security scheme is currently added to the generated document.
+- Every request shares the process-wide 100/minute rate budget, including health/OpenAPI; no queued requests.
+
+Postman: import docs/postman/Puva.Backend.postman_collection.json, set baseUrl and accessToken; body type is none. No content-type is required for these GET requests.
+The stored procedure is database/Puva.Backend.Database/Scripts/001_SystemChecks_Get.sql: CREATE PROCEDURE dbo.SystemChecks_Get, no parameters or table dependency, SET NOCOUNT ON, one result row. Example EXEC dbo.SystemChecks_Get.
+These endpoints introduce a new API; no existing PUVA client contract changes. Pagination and mutation conventions above apply to future features and are not implemented endpoints.

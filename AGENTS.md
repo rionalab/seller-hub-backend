@@ -7,7 +7,7 @@ Instruksi pengguna yang eksplisit mengungguli default starter. Catat perubahan k
 ## Default teknik
 .NET 10 Web API dengan Controllers, Vertical Slice, pragmatic Clean dan DDD ringan. SQL Server melalui Dapper dan stored procedure saja. UseCase langsung tanpa MediatR; jangan tambahkan EF Core.
 CancellationToken untuk I/O. Endpoint lowercase dan plural. ApiResponse<T> konsisten. Komentar C# memakai /* ... */, bukan XML summary.
-Pilihan validator belum dikunci: ikuti docs/ARCHITECTURE.md dan keputusan proyek.
+Validasi eksplisit dan MVC binding untuk base saat ini; ikuti docs/adr/0001-backend-foundation.md.
 
 ## Routing tugas
 - Feature backend: .agents/backend.md dan .agents/skills/backend-feature/SKILL.md.

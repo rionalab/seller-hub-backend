@@ -1,4 +1,4 @@
-# Starter Status
+# Bootstrap Status
 
 ✓ AGENTS.md dan routing instruksi
 ✓ Architecture, API contract, coding standards, security
@@ -7,9 +7,9 @@
 ✓ Empat skill repository
 ✓ Petunjuk adopsi proyek baru
 
-✗ Isi PRODUCT.md untuk aplikasi konkret
-✗ Bootstrap solution/API .NET 10 dan pin paket
-✗ Pilih validator dan authentication melalui ADR
-✗ Implementasi middleware, ApiResponse, repository/connection factory
-✗ Implementasi feature pertama, schema/SP dan pengujian runtime
-✗ CI build/test dan deployment sesuai proyek
+✓ PRODUCT.md base, solution/API .NET 10, pinned packages and lock files
+✓ ADR validator/authentication, middleware, ApiResponse, repository/connection factory
+✓ SystemChecks slice, versioned SP, separate DbUp, HTTP/JWT tests
+
+Remaining: actual identity provider; isolated SQL Server verification; business features/permissions/ownership; production TLS/hosts/CORS/least-privilege grants; distributed rate limits; CI/deployment when requested.
+See SECURITY-REVIEW.md for verification boundaries.
