@@ -1,4 +1,4 @@
-namespace Puva.Backend.Api.Features.SystemChecks.Get;
+namespace Seller.Backend.Api.Features.SystemChecks.Get;
 
 public sealed class UseCase(ISystemChecksRepository repository)
 {

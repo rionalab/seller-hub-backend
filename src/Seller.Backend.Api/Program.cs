@@ -2,11 +2,11 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Puva.Backend.Api.Common;
-using Puva.Backend.Api.Features.SystemChecks;
-using Puva.Backend.Api.Features.SystemChecks.Get;
-using Puva.Backend.Api.Infrastructure;
-using AuthOptions = Puva.Backend.Api.Infrastructure.AuthenticationOptions;
+using Seller.Backend.Api.Common;
+using Seller.Backend.Api.Features.SystemChecks;
+using Seller.Backend.Api.Features.SystemChecks.Get;
+using Seller.Backend.Api.Infrastructure;
+using AuthOptions = Seller.Backend.Api.Infrastructure.AuthenticationOptions;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1_048_576);

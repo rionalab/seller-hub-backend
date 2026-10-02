@@ -565,7 +565,7 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "puva.backend.api": {
+      "seller.backend.api": {
         "type": "Project",
         "dependencies": {
           "Dapper": "[2.1.79, )",

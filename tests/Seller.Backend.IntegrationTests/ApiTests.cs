@@ -11,10 +11,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
-using Puva.Backend.Api.Common;
-using Puva.Backend.Api.Features.SystemChecks;
+using Seller.Backend.Api.Common;
+using Seller.Backend.Api.Features.SystemChecks;
 
-namespace Puva.Backend.IntegrationTests;
+namespace Seller.Backend.IntegrationTests;
 
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
@@ -27,7 +27,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Authentication:Authority"] = "https://issuer.example.test",
-            ["Authentication:Audience"] = "puva-backend",
+            ["Authentication:Audience"] = "seller-migration-backend",
             ["ConnectionStrings:Backend"] = "Server=unused;Database=unused;Integrated Security=true"
         }));
         builder.ConfigureServices(services =>
@@ -39,14 +39,14 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
                 options.Authority = null;
                 options.Configuration = new OpenIdConnectConfiguration { Issuer = "https://issuer.example.test" };
                 options.TokenValidationParameters.ValidIssuer = "https://issuer.example.test";
-                options.TokenValidationParameters.ValidAudience = "puva-backend";
+                options.TokenValidationParameters.ValidAudience = "seller-migration-backend";
                 options.TokenValidationParameters.IssuerSigningKey = SigningKey;
             });
         });
     }
 
     public string Token(string scope = "backend.read", string issuer = "https://issuer.example.test",
-        string audience = "puva-backend", bool expired = false, bool wrongSignature = false)
+        string audience = "seller-migration-backend", bool expired = false, bool wrongSignature = false)
     {
         var token = new JwtSecurityToken(issuer, audience,
             [new Claim("sub", "integration-test"), new Claim("scope", scope)],
@@ -103,7 +103,7 @@ public sealed class ApiTests
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", factory.Token(
             issuer: failure == "issuer" ? "https://other.example.test" : "https://issuer.example.test",
-            audience: failure == "audience" ? "other" : "puva-backend",
+            audience: failure == "audience" ? "other" : "seller-migration-backend",
             expired: failure == "expiry", wrongSignature: failure == "signature"));
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/v1/system-checks")).StatusCode);
     }
@@ -184,7 +184,7 @@ public sealed class ApiTests
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadAsStringAsync();
         Assert.Contains("/api/v1/system-checks", json);
-        var output = Environment.GetEnvironmentVariable("PUVA_OPENAPI_OUTPUT");
+        var output = Environment.GetEnvironmentVariable("SELLER_OPENAPI_OUTPUT");
         if (!string.IsNullOrWhiteSpace(output))
             await File.WriteAllTextAsync(output, json);
     }

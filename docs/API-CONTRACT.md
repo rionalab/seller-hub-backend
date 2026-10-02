@@ -36,6 +36,6 @@ OpenAPI harus mengikuti implementasi; regenerate client ketika kontrak berubah. 
 - GET /openapi/v1.json: development only, anonymous. The checked-in docs/openapi.json is generated from HTTP metadata. Authentication requirements are specified here and in the Postman collection; no automatic bearer security scheme is currently added to the generated document.
 - Every request shares the process-wide 100/minute rate budget, including health/OpenAPI; no queued requests.
 
-Postman: import docs/postman/Puva.Backend.postman_collection.json, set baseUrl and accessToken; body type is none. No content-type is required for these GET requests.
-The stored procedure is database/Puva.Backend.Database/Scripts/001_SystemChecks_Get.sql: CREATE PROCEDURE dbo.SystemChecks_Get, no parameters or table dependency, SET NOCOUNT ON, one result row. Example EXEC dbo.SystemChecks_Get.
-These endpoints introduce a new API; no existing PUVA client contract changes. Pagination and mutation conventions above apply to future features and are not implemented endpoints.
+Postman: import docs/postman/Seller.Backend.postman_collection.json, set baseUrl and accessToken; body type is none. No content-type is required for these GET requests.
+The stored procedure is database/Seller.Backend.Database/Scripts/001_SystemChecks_Get.sql: CREATE PROCEDURE dbo.SystemChecks_Get, no parameters or table dependency, SET NOCOUNT ON, one result row. Example EXEC dbo.SystemChecks_Get.
+These are foundation endpoints for the Seller migration project. Compatibility with existing Seller clients remains unverified until their contracts are supplied. Pagination and mutation conventions above apply to future features and are not implemented endpoints.

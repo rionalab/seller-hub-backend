@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-<PropertyGroup><UserSecretsId>puva-backend-development</UserSecretsId></PropertyGroup>
+<PropertyGroup><UserSecretsId>seller-migration-backend-development</UserSecretsId></PropertyGroup>
 <ItemGroup>
 <PackageReference Include="Dapper" Version="2.1.79" />
 <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />

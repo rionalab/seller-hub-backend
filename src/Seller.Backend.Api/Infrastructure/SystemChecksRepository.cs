@@ -1,8 +1,8 @@
 using System.Data;
 using Dapper;
-using Puva.Backend.Api.Features.SystemChecks;
+using Seller.Backend.Api.Features.SystemChecks;
 
-namespace Puva.Backend.Api.Infrastructure;
+namespace Seller.Backend.Api.Infrastructure;
 
 public sealed class SystemChecksRepository(SqlConnectionFactory factory) : ISystemChecksRepository
 {

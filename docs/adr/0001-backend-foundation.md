@@ -7,6 +7,7 @@ PUVA reference: rionalab/puva-be local checkout at 9c2941cc017937090471531a7dc4e
 Inspected PUVA AGENTS.md, Program.cs, Users/GetById/Handler.cs, package manifests and coding standards.
 
 ## Decision
+This repository targets the new Seller migration project. PUVA provides technical patterns only; its domain, business permissions and service topology are not Seller requirements.
 Retain the starter's controllers and single API assembly with feature-owned abstractions, direct UseCase calls and Infrastructure implementations. PUVA currently uses Minimal APIs and feature Handlers; copying its transport is unnecessary to retain its Vertical Slice principles.
 Use .NET 10, SQL Server, Dapper parameterized stored procedures and a separate DbUp executable, following PUVA's database/deployment boundary.
 Use explicit validation and MVC binding validation for this zero-input operational slice. Add FluentValidation when an actual input-bearing feature requires its rules; PUVA uses FluentValidation but this base does not install an unused dependency.

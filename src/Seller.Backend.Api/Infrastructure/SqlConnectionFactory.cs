@@ -1,7 +1,7 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
 
-namespace Puva.Backend.Api.Infrastructure;
+namespace Seller.Backend.Api.Infrastructure;
 
 public sealed class SqlConnectionFactory(IOptions<DatabaseOptions> options)
 {

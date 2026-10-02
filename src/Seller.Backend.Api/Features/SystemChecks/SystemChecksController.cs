@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Puva.Backend.Api.Common;
-using Puva.Backend.Api.Features.SystemChecks.Get;
+using Seller.Backend.Api.Common;
+using Seller.Backend.Api.Features.SystemChecks.Get;
 
-namespace Puva.Backend.Api.Features.SystemChecks;
+namespace Seller.Backend.Api.Features.SystemChecks;
 
 [ApiController]
 [Route("api/v1/system-checks")]

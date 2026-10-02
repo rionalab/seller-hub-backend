@@ -1,15 +1,15 @@
 using System.Reflection;
 using DbUp;
 
-var connectionString = Environment.GetEnvironmentVariable("PUVA_BACKEND_DB_CONNECTION");
+var connectionString = Environment.GetEnvironmentVariable("SELLER_BACKEND_DB_CONNECTION");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
-    Console.Error.WriteLine("PUVA_BACKEND_DB_CONNECTION is required.");
+    Console.Error.WriteLine("SELLER_BACKEND_DB_CONNECTION is required.");
     return 1;
 }
 var result = DeployChanges.To.SqlDatabase(connectionString)
     .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
-    .JournalToSqlTable("dbo", "PuvaBackendSchemaVersions")
+    .JournalToSqlTable("dbo", "SellerBackendSchemaVersions")
     .WithTransactionPerScript()
     .Build().PerformUpgrade();
 if (!result.Successful)

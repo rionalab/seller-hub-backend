@@ -1,0 +1,1 @@
+<Solution><Project Path="src/Seller.Backend.Api/Seller.Backend.Api.csproj" /><Project Path="database/Seller.Backend.Database/Seller.Backend.Database.csproj" /><Project Path="tests/Seller.Backend.IntegrationTests/Seller.Backend.IntegrationTests.csproj" /></Solution>

@@ -1,5 +1,8 @@
 # Backend AI Instructions
 
+## Project identity
+This repository is the backend foundation for the new Seller migration project. PUVA is a technical reference only. Inspect the source Seller application and confirmed migration scope before implementing business features or changing existing contracts.
+
 ## Mulai bekerja
 Baca docs/PRODUCT.md jika sudah dibuat; jika belum, gunakan docs/PRODUCT.template.md hanya sebagai daftar pertanyaan, bukan fakta bisnis. Baca docs/ARCHITECTURE.md dan docs/CODING-STANDARDS.md. Muat dokumen lain sesuai tugas.
 Instruksi pengguna yang eksplisit mengungguli default starter. Catat perubahan keputusan yang berdampak di ADR. Jangan mengarang domain, schema, permissions, integrasi, atau hasil pengujian.

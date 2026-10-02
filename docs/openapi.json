@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "title": "Puva.Backend.Api | v1",
+    "title": "Seller.Backend.Api | v1",
     "version": "1.0.0"
   },
   "servers": [
@@ -13,7 +13,7 @@
     "/health": {
       "get": {
         "tags": [
-          "Puva.Backend.Api"
+          "Seller.Backend.Api"
         ],
         "responses": {
           "200": {
@@ -248,7 +248,7 @@
   },
   "tags": [
     {
-      "name": "Puva.Backend.Api"
+      "name": "Seller.Backend.Api"
     },
     {
       "name": "SystemChecks"
