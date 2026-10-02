@@ -17,13 +17,14 @@ Start with WhatsApp and prepare backend APIs for products and orders. Bootstrap 
 The detailed operations are planning inputs, not implemented or fully specified contracts. The discussion proposed PendingPayment as an initial order status; the lifecycle, stock reservation, prices, currency, idempotency and cancellation rules still require feature specifications.
 
 ## Application boundaries
-Commerce API owns commerce rules and data access. A separate WA/AI service handles webhooks, conversation state, model/tool calls and calls Commerce HTTP APIs. AI never receives direct SQL access.
+One modular monolith (Seller.Api) contains Identity and Commerce. Commerce owns commerce rules and persistence. Future WA/AI functionality can be a module or background worker and calls Commerce application contracts in-process. No microservice deployment is planned. AI never receives direct SQL access.
 Payment and shipping integrations, storefront/PWA, seller dashboard, mobile application, platform admin, marketplace synchronization and broader CRM are later scope. Do not scaffold all as deployable services.
 
 ## Current implementation
-One Commerce API, separate Commerce database migrator, shared infrastructure and a SystemChecks example slice. Product/Customer/Cart/Order folders contain scope notes only; no business endpoint or schema is fabricated.
+One Seller.Api host, one Seller.Database migration tool, shared infrastructure, Identity input-validation module and a Commerce SystemChecks example slice. Product/Customer/Cart/Order folders contain scope notes only; no business endpoint or schema is fabricated.
 
 ## Security and open decisions
-Identity provider, seller/store tenancy, actor/customer binding, resource ownership, per-operation permissions and privacy retention must be specified before exposing business data.
+The user selected a self-managed Identity provider and will participate in coding it. The Identity module contains development-only login input validation; account verification and token issuance are not implemented yet. Its design and staged implementation are tracked in TODO.md.
+Seller/store tenancy, actor/customer binding, resource ownership, per-operation permissions and privacy retention must be specified before exposing business data.
 backend.read protects the operational system-check endpoint only; it is not a commerce business permission.
 The WhatsApp provider, LLM provider, actual catalog source and any data-import process remain undecided.

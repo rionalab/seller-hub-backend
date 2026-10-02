@@ -8,7 +8,7 @@ description: Implement backend features in .NET APIs using Vertical Slice, direc
 1. Baca AGENTS.md, architecture, coding standards dan PRODUCT.md bila tersedia.
 2. Identifikasi acceptance criteria, permissions, status/transisi serta schema/SP terkait. Tanyakan hanya fakta bisnis yang menghalangi implementasi; lanjutkan inspeksi independen.
 3. Baca docs/API-CONTRACT.md dan .agents/backend.md. Tetapkan request/response dan error sebelum kode.
-4. Buat atau ubah operation di src/Services/{Service}/{Project}.Api/Features/{Feature}/{Operation}; gunakan validator yang sudah dipilih proyek, Handler HandleAsync dan domain behavior bila dibutuhkan.
+4. Buat atau ubah operation di src/Seller.Api/Modules/{Module}/Features/{Feature}/{Operation}; gunakan validator yang sudah dipilih proyek, Handler HandleAsync dan domain behavior bila dibutuhkan.
 5. Letakkan data access di feature pemiliknya; gunakan repository abstraction hanya bila bermanfaat. Shared/Database memiliki connection factory. Bila SP berubah, gunakan stored-procedure skill; teruskan token dan transaksi.
 6. Tambahkan endpoint endpoint tipis dan policy authorization; jangan percaya actor/tenant dari client.
 7. Update DI, kontrak dan test perilaku yang relevan; jalankan build/test yang tersedia.

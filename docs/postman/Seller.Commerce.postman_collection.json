@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Seller Migration Backend",
+    "name": "Seller Hub API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -43,6 +43,32 @@
         },
         "url": "{{baseUrl}}/api/v1/system-checks",
         "description": "No request body. Use a real issuer token with backend.read scope. 200 envelope: success,message,data {status,checkedAtUtc},errors [],traceId. 401 missing/invalid token; 403 missing scope; 429 rate limit; 500 dependency failure."
+      }
+    },
+    {
+      "name": "Login - input validation only (Development)",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/authentications",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"debug-user\",\"password\":\"dummy-password\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Development only. 400 invalid input; 501 valid input (account verification/token issuance not implemented). No token or session. Shared API port 5080."
       }
     }
   ]

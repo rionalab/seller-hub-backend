@@ -1,1 +1,5 @@
-<Solution><Project Path="src/Services/Commerce/Seller.Commerce.Api/Seller.Commerce.Api.csproj" /><Project Path="src/Services/Commerce/Seller.Commerce.Database/Seller.Commerce.Database.csproj" /><Project Path="tests/Services/Commerce/Seller.Commerce.Api.Tests/Seller.Commerce.Api.Tests.csproj" /></Solution>
+<Solution>
+  <Project Path="src/Seller.Api/Seller.Api.csproj" />
+  <Project Path="src/Seller.Database/Seller.Database.csproj" />
+  <Project Path="tests/Seller.Api.Tests/Seller.Api.Tests.csproj" />
+</Solution>

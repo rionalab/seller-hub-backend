@@ -10,7 +10,7 @@ Instruksi pengguna yang eksplisit mengungguli default starter. Catat perubahan k
 ## Default teknik
 .NET 10 Web API dengan Minimal APIs, Vertical Slice, pragmatic Clean dan DDD ringan. SQL Server melalui Dapper dan stored procedure saja. Handler langsung tanpa MediatR; jangan tambahkan EF Core.
 CancellationToken untuk I/O. Endpoint lowercase dan plural. ApiResponse<T> konsisten. Komentar C# memakai /* ... */, bukan XML summary.
-Gunakan FluentValidation untuk Request yang memiliki input. Ikuti struktur PUVA di docs/ARCHITECTURE.md dan docs/adr/0002-seller-commerce-puva-structure.md.
+Gunakan FluentValidation untuk Request yang memiliki input. Ikuti modular monolith di docs/ARCHITECTURE.md dan docs/adr/0003-modular-monolith.md. Satu Seller.Api, modul Identity/Commerce di Modules/, satu Seller.Database; jangan buat project/service per modul. Pola slice PUVA tetap dipakai, bukan topologi microservice.
 
 ## Routing tugas
 - Feature backend: .agents/backend.md dan .agents/skills/backend-feature/SKILL.md.

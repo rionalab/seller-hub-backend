@@ -17,3 +17,6 @@ Starter guidance and skills are adapted to these decisions.
 The first bootstrap's Controllers/UseCase and flat paths are superseded. HTTP SystemChecks behavior and route stay unchanged; project paths and namespaces change.
 Consumers must follow the documented API contract, not private folder structure.
 Business schemas, tenancy, authorization and order invariants remain feature design work, not guessed boilerplate.
+
+## Superseded topology
+Service/project layout and required separate WA/AI deployment are superseded by [ADR 0003](0003-modular-monolith.md). Retain this document as decision history, not current folder instructions.

@@ -11,3 +11,6 @@ No business data or domain from PUVA is imported.
 
 ## Superseded decisions
 The first bootstrap used the starter's controller/UseCase and flat project layout. The user clarified that this is the Seller commerce project and explicitly requested PUVA's existing structure. ADR 0002 adopts service folders, Minimal API Endpoint/Handler slices, Shared and DependencyInjection.
+
+## Superseded topology
+Service/project layout and required separate WA/AI deployment are superseded by [ADR 0003](0003-modular-monolith.md). Retain this document as decision history, not current folder instructions.

@@ -16,3 +16,8 @@
 - Jangan menambahkan generic repository atau abstraction tanpa kebutuhan berulang.
 - Sertakan path file ketika menjelaskan potongan kode kepada pengguna.
 - Pilih test yang memverifikasi perilaku; jangan menambah test yang hanya menyalin implementasi.
+
+## Module boundaries
+- Satu host Seller.Api; fitur di Modules/{Module}/Features, registrasi dan endpoint entry point per modul.
+- Akses antarmodul melalui kontrak aplikasi in-process, bukan HTTP atau akses langsung persistence modul lain.
+- Shared hanya infrastruktur lintas modul. Tambahkan persistence/DTO/domain folder ketika diperlukan; jangan scaffold kosong.

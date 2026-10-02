@@ -1,34 +1,42 @@
 # Architecture
 
-## Structure aligned with PUVA
-Use .NET 10 Minimal APIs and feature-based Vertical Slice with pragmatic Clean boundaries. The user's latest instruction explicitly selects PUVA's actual layout over the starter's controller default.
+## Modular monolith
+One deployable ASP.NET Core API: Seller.Api. Identity and Commerce are modules, not separate services or startup projects. Keep Minimal APIs, Vertical Slice, pragmatic Clean boundaries and Dapper stored procedures. ADR 0003 supersedes the service topology from ADR 0002.
 
-- src/Services/Commerce/Seller.Commerce.Api/Program.cs: HTTP pipeline and feature route registration.
-- src/Services/Commerce/Seller.Commerce.Api/DependencyInjection/: service-wide and feature-specific registration.
-- src/Services/Commerce/Seller.Commerce.Api/Features/{Feature}/{Operation}/: Endpoint.cs, Handler.cs, Request.cs and Validator.cs when input exists.
-- src/Services/Commerce/Seller.Commerce.Api/Features/{Feature}/: endpoint group, DTOs, feature-owned contracts and persistence implementations where needed.
-- src/Services/Commerce/Seller.Commerce.Api/Shared/: Responses, Exceptions, Database, Configuration and Validation.
-- src/Services/Commerce/Seller.Commerce.Database/: separate DbUp executable and Scripts/*.sql.
-- tests/Services/Commerce/Seller.Commerce.Api.Tests/: service-owned HTTP/JWT tests.
-- docs/: product, API contract, coding standards, security and ADRs.
-- .agents/skills/: repository workflows inherited from the starter and adapted to this layout.
+## Layout
+- src/Seller.Api/Program.cs: one HTTP pipeline and module endpoint registration.
+- src/Seller.Api/DependencyInjection/: application-wide configuration and infrastructure.
+- src/Seller.Api/Modules/{Module}/DependencyInjection.cs: module registrations.
+- src/Seller.Api/Modules/{Module}/{Module}Endpoints.cs: module route entry point.
+- src/Seller.Api/Modules/Identity/Features/Login/: Endpoint, Request, Validator and Handler.
+- src/Seller.Api/Modules/Commerce/Features/{Feature}/{Operation}/: business slices; SystemChecks is the implemented sample.
+- src/Seller.Api/Modules/{Module}/Persistence/: add only when module-level persistence is actually shared. Keep existing feature-owned persistence near its feature.
+- src/Seller.Api/Shared/: Responses, Exceptions, Database, Configuration and Validation. No business workflows here.
+- src/Seller.Database/Scripts/{Module}/: versioned SQL in one separate DbUp migration executable, not a microservice.
+- tests/Seller.Api.Tests/Modules/{Module}/: module tests against the same API.
+- tests/Tooling/: local database wizard checks.
+- scripts/: all batch entry points; docs/ and .agents/: maintained guidance.
 
 ## Flow and ownership
-Endpoint -> validation when input exists -> Handler.HandleAsync -> feature persistence -> Dapper stored procedure.
-Endpoints are thin; business rules live in handlers/domain, not transport. Keep SQL parameterized, CommandType.StoredProcedure and propagate CancellationToken.
-The sample retains its small feature-owned repository interface for HTTP test isolation. This is not a generic repository framework.
-Use FluentValidation as in PUVA when a feature has a request to validate. Do not create empty Request/Validator classes for zero-input SystemChecks.
-Do not add MediatR, EF Core, AutoMapper or generic base handlers.
-Shared must not depend on feature internals. No speculative aggregates or service-per-table architecture.
+Endpoint -> Validator (when input exists) -> Handler -> feature/module persistence -> parameterized Dapper stored procedure.
+Use CancellationToken for I/O. Synchronous validation-stage handlers need no artificial async.
+Modules call explicit application contracts in-process, not each other's HTTP endpoints or persistence internals.
+Identity owns accounts/authentication; Commerce owns products/customers/carts/orders. A shared database does not remove ownership or tenant checks.
+No MediatR, generic repository, EF Core, speculative module folders, or additional Domain/Application/Infrastructure projects.
+Future WhatsApp/AI starts as a module or in-process background worker when needed. No separate service is required. AI never gets direct SQL access.
 
-## Service boundaries
-Commerce is the initial capability. Products, Customers, Carts and Orders are features in it, not independently deployed services.
-A future separate WA/AI service calls Commerce APIs. It cannot query the Commerce database directly.
-Other PUVA services, gateway, brokers, caches and realtime infrastructure are not copied.
+## Runtime and compatibility
+One startup project/profile Seller.Api, one local base URL http://localhost:5080, one User Secrets configuration.
+Keep existing UserSecretsId seller-migration-backend-development and migrator UserSecretsId seller-hub-database-development. Existing saved settings remain valid.
+Startup still requires Authentication:Authority, Authentication:Audience and ConnectionStrings:Backend. Login itself does not query SQL yet.
+Commerce JWT validation, backend.read policy, CORS allowlist, global rate limit and exception handling remain active.
+Development-only POST /api/v1/authentications returns 400 or 501; it does not issue tokens. Anonymous login is explicit. Outside Development this route is absent and anonymous requests are rejected by fallback authentication.
+Role/permission integration and self-issued tokens remain future stages.
 
-## API and runtime
-/api/v1/{plural-resources}; external OIDC/JWT bearer, deny-by-default authorization, explicit scope policy, centralized ApiResponse/AppMessages/errors.
-Version prefix is implemented; multi-version negotiation is deferred.
-Database deployment is explicit and separate from startup. Numbered embedded scripts and a migration journal, transaction per script.
-Keep application credentials separate from deployment credentials.
-See ADR 0002 for structural correction, PRODUCT.md for scope and SECURITY-REVIEW.md for verification limits.
+## Database migrations
+One configured database (existing local default SellerCommerceDb remains unchanged); one journal dbo.SellerBackendSchemaVersions.
+Migrations remain explicit, never API-startup deployment. Runtime and deployment accounts remain separate.
+The moved 001_SystemChecks_Get.sql retains embedded LogicalName Seller.Commerce.Database.Scripts.001_SystemChecks_Get.sql so an existing journal still recognizes it. SQL contents are unchanged.
+New scripts use globally increasing, zero-padded numbers across module folders. Never rename an already deployed resource identity or edit deployed SQL.
+DbUp sorts embedded resource names; module folders are organization, not dependency ordering. Use dependency-safe batches when introducing cross-module migrations.
+No live database migration is performed by this folder refactor.

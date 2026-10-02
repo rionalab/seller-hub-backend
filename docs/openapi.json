@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "title": "Seller.Commerce.Api | v1",
+    "title": "Seller.Api | v1",
     "version": "1.0.0"
   },
   "servers": [
@@ -13,11 +13,51 @@
     "/health": {
       "get": {
         "tags": [
-          "Seller.Commerce.Api"
+          "Seller.Api"
         ],
         "responses": {
           "200": {
             "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authentications": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "operationId": "Authentications_Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
             "content": {
               "application/json": {
                 "schema": {
@@ -179,6 +219,23 @@
           }
         }
       },
+      "Request": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "password": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SystemCheckResponse": {
         "required": [
           "status",
@@ -199,7 +256,10 @@
   },
   "tags": [
     {
-      "name": "Seller.Commerce.Api"
+      "name": "Seller.Api"
+    },
+    {
+      "name": "Authentication"
     },
     {
       "name": "SystemChecks"
