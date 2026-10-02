@@ -1,31 +1,34 @@
 # Architecture
 
-## Default dan batas
-Target .NET 10, Controllers, modular monolith awal, feature-based Vertical Slice. Runtime tersedia di src/Seller.Backend.Api; keputusan bootstrap ada di adr/0001-backend-foundation.md. Paket dipin melalui csproj dan packages.lock.json.
-Pisahkan microservice hanya jika ada kebutuhan batas domain, ownership, scaling, atau deployment yang nyata. Jangan membuat layanan baru otomatis.
+## Structure aligned with PUVA
+Use .NET 10 Minimal APIs and feature-based Vertical Slice with pragmatic Clean boundaries. The user's latest instruction explicitly selects PUVA's actual layout over the starter's controller default.
 
-## Struktur kode saat implementasi
-- src/Seller.Backend.Api/Features/{Feature}/{Operation}/: request, response, validator bila dipakai, UseCase.
-- src/Seller.Backend.Api/Features/{Feature}/: controller, domain entities/value objects dan repository abstraction milik feature.
-- src/Seller.Backend.Api/Infrastructure/: implementasi repository Dapper, connection factory, integrasi eksternal.
-- src/Seller.Backend.Api/Common/: ApiResponse, AppMessages, exception handler dan utilitas lintas feature.
-- database/: schema dan stored procedure berversi.
-- tests/Seller.Backend.IntegrationTests/: HTTP/JWT tests; persistence diganti fixture, bukan bukti integrasi DB.
+- src/Services/Commerce/Seller.Commerce.Api/Program.cs: HTTP pipeline and feature route registration.
+- src/Services/Commerce/Seller.Commerce.Api/DependencyInjection/: service-wide and feature-specific registration.
+- src/Services/Commerce/Seller.Commerce.Api/Features/{Feature}/{Operation}/: Endpoint.cs, Handler.cs, Request.cs and Validator.cs when input exists.
+- src/Services/Commerce/Seller.Commerce.Api/Features/{Feature}/: endpoint group, DTOs, feature-owned contracts and persistence implementations where needed.
+- src/Services/Commerce/Seller.Commerce.Api/Shared/: Responses, Exceptions, Database, Configuration and Validation.
+- src/Services/Commerce/Seller.Commerce.Database/: separate DbUp executable and Scripts/*.sql.
+- tests/Services/Commerce/Seller.Commerce.Api.Tests/: service-owned HTTP/JWT tests.
+- docs/: product, API contract, coding standards, security and ADRs.
+- .agents/skills/: repository workflows inherited from the starter and adapted to this layout.
 
-Mulai satu proyek API; folder tidak harus menjadi assembly. Domain tidak bergantung pada ASP.NET, Dapper, atau SQL client. UseCase bergantung pada abstraction repository; Infrastructure mengimplementasikannya. Controller memanggil UseCase; Program.cs menjadi composition root. Jangan memanggil satu controller dari controller lain.
+## Flow and ownership
+Endpoint -> validation when input exists -> Handler.HandleAsync -> feature persistence -> Dapper stored procedure.
+Endpoints are thin; business rules live in handlers/domain, not transport. Keep SQL parameterized, CommandType.StoredProcedure and propagate CancellationToken.
+The sample retains its small feature-owned repository interface for HTTP test isolation. This is not a generic repository framework.
+Use FluentValidation as in PUVA when a feature has a request to validate. Do not create empty Request/Validator classes for zero-input SystemChecks.
+Do not add MediatR, EF Core, AutoMapper or generic base handlers.
+Shared must not depend on feature internals. No speculative aggregates or service-per-table architecture.
 
-## Alur
-Controller → validation → UseCase → domain bila diperlukan → repository abstraction → Dapper/SP.
-Gunakan domain behavior untuk invariant bisnis yang nyata; jangan membuat aggregate kosong untuk CRUD sederhana.
-Gunakan ExecuteAsync pada UseCase. Tanpa MediatR dan EF Core. Dapper memakai parameter dan CommandType.StoredProcedure; token diteruskan melalui CommandDefinition.
+## Service boundaries
+Commerce is the initial capability. Products, Customers, Carts and Orders are features in it, not independently deployed services.
+A future separate WA/AI service calls Commerce APIs. It cannot query the Commerce database directly.
+Other PUVA services, gateway, brokers, caches and realtime infrastructure are not copied.
 
-## Keputusan terbuka
-- Validator: validasi eksplisit/MVC dipilih untuk bootstrap; FluentValidation ditambahkan saat feature input memerlukannya.
-- Authentication: external OIDC/JWT bearer; provider konkret harus dikonfigurasi. Lihat ADR 0001.
-- API versioning: konvensi /api/v1 siap; library dan kebijakan migrasi dipilih saat dibutuhkan.
-- Logging terstruktur dan OpenAPI tersedia. Audit table, SignalR, caching dan client generation menunggu kebutuhan produk.
-- Paket dan SDK: verifikasi kompatibilitas serta pin versi saat implementasi runtime.
-
-## Transaksi dan performa
-Tentukan batas transaksi per UseCase, gunakan connection/transaction yang sama untuk operasi atomik. Simpan audit perubahan atomik bila dibutuhkan. Hindari repository yang membuka transaksi terpisah untuk tiap langkah.
-Pagination server-side dengan batas ukuran; hindari mengambil BLOB pada list. Pilih kolom eksplisit. Jangan cache data privat tanpa scope dan invalidation yang jelas.
+## API and runtime
+/api/v1/{plural-resources}; external OIDC/JWT bearer, deny-by-default authorization, explicit scope policy, centralized ApiResponse/AppMessages/errors.
+Version prefix is implemented; multi-version negotiation is deferred.
+Database deployment is explicit and separate from startup. Numbered embedded scripts and a migration journal, transaction per script.
+Keep application credentials separate from deployment credentials.
+See ADR 0002 for structural correction, PRODUCT.md for scope and SECURITY-REVIEW.md for verification limits.

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "title": "Seller.Backend.Api | v1",
+    "title": "Seller.Commerce.Api | v1",
     "version": "1.0.0"
   },
   "servers": [
@@ -13,7 +13,7 @@
     "/health": {
       "get": {
         "tags": [
-          "Seller.Backend.Api"
+          "Seller.Commerce.Api"
         ],
         "responses": {
           "200": {
@@ -34,21 +34,12 @@
         "tags": [
           "SystemChecks"
         ],
+        "operationId": "SystemChecks_Get",
         "responses": {
           "200": {
             "description": "OK",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfSystemCheckResponse"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfSystemCheckResponse"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfSystemCheckResponse"
                 }
@@ -58,17 +49,7 @@
           "401": {
             "description": "Unauthorized",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfObject"
                 }
@@ -78,17 +59,7 @@
           "403": {
             "description": "Forbidden",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfObject"
                 }
@@ -98,17 +69,7 @@
           "429": {
             "description": "Too Many Requests",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfObject"
                 }
@@ -118,17 +79,7 @@
           "500": {
             "description": "Internal Server Error",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfObject"
                 }
@@ -248,7 +199,7 @@
   },
   "tags": [
     {
-      "name": "Seller.Backend.Api"
+      "name": "Seller.Commerce.Api"
     },
     {
       "name": "SystemChecks"

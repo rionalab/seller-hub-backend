@@ -1,20 +1,29 @@
-# Seller Migration Backend Base
+# Seller Commerce Platform
 
-## Purpose
-Backend foundation for the new Seller migration project, owned by rionalab. PUVA is only a technical reference for backend patterns, not the product being built. This repository currently contains technical infrastructure and one operational slice.
+## Product direction
+Help e-commerce sellers build direct customer relationships through their own WhatsApp, website and mobile channels. Marketplace channels support acquisition; the seller platform supports customer ownership and repeat purchases. This is a new commerce product, not a migration of the PUVA application or a confirmed legacy Seller codebase.
 
-The source Seller application's repository, stack, existing contracts/data model, migration phases and initial business features are not yet specified. Do not infer or copy PUVA business requirements. Preserve existing Seller behavior and contracts once the source system is supplied and inspected.
+Source: the user-provided discussion "Rencana Migrasi Seller", https://chatgpt.com/share/6abf0fe6-c904-83ec-9c4a-7d8620142bf6, and the user's explicit instruction to start backend coding using PUVA's structure.
 
-## Scope
-.NET 10 controller API, feature-based Vertical Slice with pragmatic Clean boundaries, SQL Server/Dapper stored procedures, separate DbUp migration executable, JWT authorization, centralized responses/messages, version-ready routes and executable HTTP tests.
+## Initial direction confirmed by the user
+Start with WhatsApp and prepare backend APIs for products and orders. Bootstrap this backend using the existing PUVA structure. PUVA supplies technical conventions only.
 
-## Consumers
-Backend developers and future API clients. No frontend is included or modified. There are no existing consumers of this new contract.
+## Planned scope from the discussion
+- Products: search, details, variants and stock availability.
+- Customers: customer identity and contact association.
+- Carts: view, add, update and remove items.
+- Orders: create, retrieve, status and cancellation.
 
-## Data and permissions
-The operational GET /api/v1/system-checks endpoint requires a trusted issuer JWT with the backend.read scope. This is a new technical scope for this base, not an established Seller business permission. Its stored procedure reads server UTC time; no customer or business tables are copied.
-Business roles, tenancy, ownership, workflows, retention, audit requirements and actual identity provider remain to be specified per product.
+The detailed operations are planning inputs, not implemented or fully specified contracts. The discussion proposed PendingPayment as an initial order status; the lifecycle, stock reservation, prices, currency, idempotency and cancellation rules still require feature specifications.
 
-## Acceptance
-The solution builds; anonymous business requests receive 401; authenticated requests without scope receive 403; allowed requests use the documented envelope; failures hide internal details; persistence calls only a named stored procedure.
-Live SQL Server and identity-provider validation are deployment prerequisites, separately tracked in SECURITY-REVIEW.md.
+## Application boundaries
+Commerce API owns commerce rules and data access. A separate WA/AI service handles webhooks, conversation state, model/tool calls and calls Commerce HTTP APIs. AI never receives direct SQL access.
+Payment and shipping integrations, storefront/PWA, seller dashboard, mobile application, platform admin, marketplace synchronization and broader CRM are later scope. Do not scaffold all as deployable services.
+
+## Current implementation
+One Commerce API, separate Commerce database migrator, shared infrastructure and a SystemChecks example slice. Product/Customer/Cart/Order folders contain scope notes only; no business endpoint or schema is fabricated.
+
+## Security and open decisions
+Identity provider, seller/store tenancy, actor/customer binding, resource ownership, per-operation permissions and privacy retention must be specified before exposing business data.
+backend.read protects the operational system-check endpoint only; it is not a commerce business permission.
+The WhatsApp provider, LLM provider, actual catalog source and any data-import process remain undecided.

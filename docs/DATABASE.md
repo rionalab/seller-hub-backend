@@ -1,5 +1,5 @@
 # Database ownership and deployment
-Database project: database/Seller.Backend.Database.
+Database project: src/Services/Commerce/Seller.Commerce.Database.
 API never runs migrations. Provision an empty SQL Server database outside this repository and set SELLER_BACKEND_DB_CONNECTION for the separate deployment executable. Run deploy-db.bat using a migration identity.
 Runtime configuration uses ConnectionStrings:Backend with an identity granted EXECUTE on dbo.SystemChecks_Get only; do not reuse the migration credential.
 Keep TLS certificate verification enabled. Use User Secrets or environment/secret manager; never commit connection strings.
