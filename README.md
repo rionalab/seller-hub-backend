@@ -15,16 +15,16 @@ Prerequisites: .NET SDK 10.0.400 (or a later 10.0.4xx patch), SQL Server databas
 
    dotnet user-secrets set "ConnectionStrings:Backend" "<runtime-connection-string>" --project src/Services/Commerce/Seller.Commerce.Api
 
-2. Set SELLER_BACKEND_DB_CONNECTION privately for the migration identity and run deploy-db.bat. Read [database notes](docs/DATABASE.md). API startup never deploys a database.
-3. Run run.bat for local development at http://localhost:5080. GET /health is liveness only; it does not check SQL connectivity.
+2. Set SELLER_BACKEND_DB_CONNECTION privately for the migration identity and run scripts\deploy-db.bat. Read [database notes](docs/DATABASE.md). API startup never deploys a database.
+3. Run scripts\run.bat from the repository root for local development at http://localhost:5080. GET /health is liveness only; it does not check SQL connectivity.
 4. Import [Postman collection](docs/postman/Seller.Commerce.postman_collection.json), set accessToken to a real JWT containing backend.read scope, then GET /api/v1/system-checks.
 
 No credentials or default tokens are included. Configure Cors:AllowedOrigins and AllowedHosts for deployment. Use environment keys Authentication__Authority, Authentication__Audience and ConnectionStrings__Backend outside local development.
 
 ## Verify
-- build.bat: Release build.
-- test.bat: HTTP and JWT tests with stub persistence.
-- generate-contract.bat: regenerate docs/openapi.json from the actual application.
+- scripts\build.bat: Release build.
+- scripts\test.bat: HTTP and JWT tests with stub persistence.
+- scripts\generate-contract.bat: regenerate docs/openapi.json from the actual application.
 - dotnet restore Seller.slnx --locked-mode: reproducible package resolution.
 - dotnet list Seller.slnx package --vulnerable --include-transitive: dependency audit.
 
@@ -32,7 +32,7 @@ Equivalent dotnet commands can be used on other operating systems. See [verifica
 
 The initial product direction is WhatsApp-first commerce, with Products, Customers, Carts and Orders. Their folders currently hold scope notes; business APIs are the next implementation work. The WA/AI service will call Commerce APIs and has no direct database access.
 
-Use run-watch.bat for development with Hot Reload.
+Use scripts\run-watch.bat for development with Hot Reload. All batch entry points live in scripts/ and resolve the repository root from their own location. From inside scripts/, run run.bat or run-watch.bat directly.
 
 ## Layout
 - src/Services/Commerce/Seller.Commerce.Api/Features/SystemChecks: endpoint group, feature contract, persistence and Get/Endpoint + Handler.

@@ -1,5 +1,5 @@
 @echo off
-pushd "%~dp0"
+pushd "%~dp0.." || exit /b 1
 dotnet test Seller.slnx -c Release
 set "result=%errorlevel%"
 popd
