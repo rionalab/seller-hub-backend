@@ -1,42 +1,117 @@
 # Architecture
 
-## Modular monolith
-One deployable ASP.NET Core API: Seller.Api. Identity and Commerce are modules, not separate services or startup projects. Keep Minimal APIs, Vertical Slice, pragmatic Clean boundaries and Dapper stored procedures. ADR 0003 supersedes the service topology from ADR 0002.
+## Default dan batas
 
-## Layout
-- src/Seller.Api/Program.cs: one HTTP pipeline and module endpoint registration.
-- src/Seller.Api/DependencyInjection/: application-wide configuration and infrastructure.
-- src/Seller.Api/Modules/{Module}/DependencyInjection.cs: module registrations.
-- src/Seller.Api/Modules/{Module}/{Module}Endpoints.cs: module route entry point.
-- src/Seller.Api/Modules/Identity/Features/Login/: Endpoint, Request, Validator and Handler.
-- src/Seller.Api/Modules/Commerce/Features/{Feature}/{Operation}/: business slices; SystemChecks is the implemented sample.
-- src/Seller.Api/Modules/{Module}/Persistence/: add only when module-level persistence is actually shared. Keep existing feature-owned persistence near its feature.
-- src/Seller.Api/Shared/: Responses, Exceptions, Database, Configuration and Validation. No business workflows here.
-- src/Seller.Database/Scripts/{Module}/: versioned SQL in one separate DbUp migration executable, not a microservice.
-- tests/Seller.Api.Tests/Modules/{Module}/: module tests against the same API.
-- tests/Tooling/: local database wizard checks.
-- scripts/: all batch entry points; docs/ and .agents/: maintained guidance.
+Blueprint ini agnostik terhadap domain dan detail operasional proyek. Default stack serta konvensi kode tetap berlaku; contoh nama/domain dan profil audit/logging tidak menetapkan schema, UI, timezone, provider atau jadwal lintas proyek. Detail dipilih saat adopsi, bukan saat memperbaiki struktur agent. Lihat ADR 0012.
 
-## Flow and ownership
-Endpoint -> Validator (when input exists) -> Handler -> feature/module persistence -> parameterized Dapper stored procedure.
-Use CancellationToken for I/O. Synchronous validation-stage handlers need no artificial async.
-Modules call explicit application contracts in-process, not each other's HTTP endpoints or persistence internals.
-Identity owns accounts/authentication; Commerce owns products/customers/carts/orders. A shared database does not remove ownership or tenant checks.
-No MediatR, generic repository, EF Core, speculative module folders, or additional Domain/Application/Infrastructure projects.
-Future WhatsApp/AI starts as a module or in-process background worker when needed. No separate service is required. AI never gets direct SQL access.
+Target .NET 10, Controllers, modular monolith awal, feature-based Vertical Slice. Ini standar yang diadopsi Seller Hub; fondasi runtime dan paket sudah tersedia. Fitur bisnis belum diimplementasikan.
+Pisahkan microservice hanya jika ada kebutuhan batas domain, ownership, scaling, atau deployment yang nyata. Jangan membuat layanan baru otomatis.
 
-## Runtime and compatibility
-One startup project/profile Seller.Api, one local base URL http://localhost:5080, one User Secrets configuration.
-Keep existing UserSecretsId seller-migration-backend-development and migrator UserSecretsId seller-hub-database-development. Existing saved settings remain valid.
-Startup still requires Authentication:Authority, Authentication:Audience and ConnectionStrings:Backend. Login itself does not query SQL yet.
-Commerce JWT validation, backend.read policy, CORS allowlist, global rate limit and exception handling remain active.
-Development-only POST /api/v1/authentications returns 400 or 501; it does not issue tokens. Anonymous login is explicit. Outside Development this route is absent and anonymous requests are rejected by fallback authentication.
-Role/permission integration and self-issued tokens remain future stages.
+## Struktur kode saat implementasi
+- src/Seller.Api/Features/{Feature}/{Operation}/: request, response, validator bila dipakai, UseCase.
+- src/Seller.Api/Features/{Feature}/: controller milik feature.
+- src/Seller.Api/Features/{Feature}/Domain/: entities/value objects dengan aturan bisnis, hanya bila diperlukan.
+- src/Seller.Api/Features/{Feature}/Repositories/: repository abstraction milik feature.
+- src/Seller.Api/Infrastructure/Persistence/: connection factory; implementasi repository Dapper dikelompokkan dalam subfolder {Feature}/.
+- src/Seller.Api/Infrastructure/Integrations/: implementasi integrasi eksternal sesuai kebutuhan.
+- src/Seller.Api/Common/: ApiResponse, AppMessages, exception middleware dan utilitas lintas feature yang benar-benar diperlukan.
+- database/migrations/: perubahan schema dan stored procedure dalam script berversi berurutan.
+- tests/Backend.UnitTests/ dan tests/Backend.IntegrationTests/.
 
-## Database migrations
-One configured database (existing local default SellerCommerceDb remains unchanged); one journal dbo.SellerBackendSchemaVersions.
-Migrations remain explicit, never API-startup deployment. Runtime and deployment accounts remain separate.
-The moved 001_SystemChecks_Get.sql retains embedded LogicalName Seller.Commerce.Database.Scripts.001_SystemChecks_Get.sql so an existing journal still recognizes it. SQL contents are unchanged.
-New scripts use globally increasing, zero-padded numbers across module folders. Never rename an already deployed resource identity or edit deployed SQL.
-DbUp sorts embedded resource names; module folders are organization, not dependency ordering. Use dependency-safe batches when introducing cross-module migrations.
-No live database migration is performed by this folder refactor.
+File dan tipe dalam folder operation memakai nama lengkap sesuai docs/CODING-STANDARDS.md. Contoh ilustratif, bukan domain bawaan starter:
+
+```text
+src/Seller.Api/
+├── Program.cs
+├── Features/
+│   └── Orders/
+│       ├── OrdersController.cs
+│       ├── Domain/                  (bila ada perilaku/invariant domain)
+│       │   └── Order.cs
+│       ├── Repositories/
+│       │   └── IOrderRepository.cs
+│       └── CreateOrder/
+│           ├── CreateOrderRequest.cs
+│           ├── CreateOrderResponse.cs
+│           ├── CreateOrderValidator.cs    (bila validator dipakai)
+│           └── CreateOrderUseCase.cs
+├── Infrastructure/
+│   ├── Persistence/
+│   │   ├── SqlConnectionFactory.cs
+│   │   └── Orders/
+│   │       └── OrderRepository.cs
+│   └── Integrations/                (bila ada integrasi eksternal)
+└── Common/                          (komponen lintas feature)
+```
+
+Keempat file dalam folder CreateOrder menggunakan namespace `Seller.Api.Features.Orders.CreateOrder` jika root namespace proyek adalah `Seller.Api`. File lain mengikuti foldernya, misalnya `IOrderRepository` memakai `Seller.Api.Features.Orders.Repositories` dan `OrderRepository` memakai `Seller.Api.Infrastructure.Persistence.Orders`. Aturan jumlah tipe per file dan pengecualian nested bersumber dari docs/CODING-STANDARDS.md.
+
+Buat folder saat ada kode yang membutuhkannya; jangan membuat folder kosong atau domain contoh sebagai bagian wajib bootstrap. `Common` hanya menampung komponen yang benar-benar digunakan lintas feature, bukan tempat memindahkan aturan bisnis milik satu feature. Registrasi dependency awal berada di `Program.cs`, termasuk penghubung interface repository ke implementasinya; tidak diperlukan proyek/assembly atau lapisan DI tambahan untuk struktur ini.
+
+Mulai satu proyek API; folder tidak harus menjadi assembly. Domain tidak bergantung pada ASP.NET, Dapper, atau SQL client. UseCase bergantung pada abstraction repository; Infrastructure mengimplementasikannya. Controller memanggil UseCase; Program.cs menjadi composition root. Jangan memanggil satu controller dari controller lain.
+
+## Alur
+Controller → validation → UseCase → domain bila diperlukan → repository abstraction → Dapper/SP.
+Gunakan domain behavior untuk invariant bisnis yang nyata; jangan membuat aggregate kosong untuk CRUD sederhana.
+Gunakan ExecuteAsync pada UseCase. Tanpa MediatR dan EF Core. SQL Server diakses hanya melalui Dapper dan stored procedure; jangan gunakan SQL inline. Dapper memakai parameter dan CommandType.StoredProcedure; token diteruskan melalui CommandDefinition.
+
+## Tanggung jawab UseCase, Domain dan Repository
+
+- UseCase mengatur proses satu operation: mengambil data, memeriksa akses sesuai kebijakan aplikasi, memanggil perilaku domain bila diperlukan, menyimpan perubahan dan menghasilkan hasil operasi. UseCase tidak memuat detail Dapper, koneksi SQL, atau nama SP.
+- Domain menjaga invariant dan perubahan state objek bisnis. Contoh ilustratif: `Order.Cancel()` menolak pembatalan setelah pesanan dikirim. Domain tidak mengambil identitas dari HTTP, mengakses database, atau mengatur response API.
+- Repository abstraction menyatakan operasi akses data yang dibutuhkan feature. Implementasinya dalam Infrastructure menjalankan Dapper/SP. Jangan membuat generic repository atau metode yang belum diperlukan.
+- Untuk CRUD sederhana tanpa perilaku domain yang nyata, gunakan UseCase dan repository tanpa memaksakan folder Domain. Aturan proses tetap berada di UseCase. Adanya interface repository tidak mewajibkan domain entity.
+
+Keputusan struktur dan alasannya dicatat pada [ADR 0001](adr/0001-feature-folder-structure.md).
+
+## Konteks identitas dan pemeriksaan akses
+
+Pembagian enforcement controller, UseCase, repository/SP dan DTO bersumber dari bagian Pembagian enforcement akses di docs/SECURITY.md.
+
+`ICurrentUser` adalah abstraction lintas feature yang diinjeksikan ke UseCase. Implementasi HTTP memetakan principal tervalidasi; interface tidak mengekspos tipe ASP.NET. Konteks berlaku per request, bukan state global antar-pengguna. Domain tetap tidak bergantung pada HTTP.
+
+Field dan tipe identifier dalam `ICurrentUser`, pemetaan claims, model tenant dan permissions diputuskan sesuai produk saat authentication dirancang. Jangan membuat tenant, role, identitas default atau bypass hanya untuk melengkapi contoh. Rincian enforcement ada di docs/SECURITY.md; alasan keputusan dicatat di [ADR 0003](adr/0003-access-enforcement-and-current-user.md).
+
+## Keputusan terbuka
+- Validator: FluentValidation sudah dipilih dan terpasang; dipakai saat feature input dibangun kembali.
+- Authentication: self-managed Identity adalah arah produk; implementasi akun/token ditunda. Validasi JWT dan fallback authorization yang ada dipertahankan; sesi, permissions dan tenant masih perlu keputusan.
+- API versioning: konvensi /api/v1 siap; library dan kebijakan migrasi dipilih saat dibutuhkan.
+- Logging dan audit: kemampuan umum wajib dipetakan sesuai BASELINE-FEATURES.md; detail operasional diputuskan per proyek. Profil file/admin/WIB hanya referensi di docs/reference/. SignalR, caching dan client generation sesuai kebutuhan, bukan otomatis tersedia.
+- Paket dan SDK: verifikasi kompatibilitas serta pin versi saat implementasi runtime.
+
+## Transaksi dan performa
+
+### Audit trail
+
+Sediakan kemampuan tracing perubahan data pengguna dan dampak turunannya sesuai cakupan proyek. Pola starter menggunakan SP, bukan trigger, dengan data dan audit atomik: kegagalan audit tidak boleh menghasilkan perubahan bisnis sukses tanpa audit yang diwajibkan. Actor berasal dari server; gunakan waktu dan ID operasi untuk korelasi. SQL langsung di luar SP tidak tercatat otomatis.
+
+Snapshot JSON sebelum/sesudah dan tabel audit pasangan adalah pola referensi yang sudah dibahas. Schema fisik, representasi, cakupan, akses/retensi, proses non-user dan mekanisme propagasi ditetapkan saat adopsi berdasarkan kebutuhan produk. Jangan menyalin contoh Orders sebagai domain proyek. Catatan ADR 0004–0007 menyimpan konteks pola; pembatasan cakupan terbaru ada pada ADR 0012.
+
+Logging terpisah dari transaksi bisnis; lihat [LOGGING.md](LOGGING.md). Kebijakan file harian, WIB, halaman admin dan cleanup pada profil referensi tidak menjadi keharusan setiap proyek.
+
+### Batas transaksi
+Tentukan batas transaksi per UseCase, gunakan connection/transaction yang sama untuk operasi atomik. Simpan audit perubahan atomik bila dibutuhkan. Hindari repository yang membuka transaksi terpisah untuk tiap langkah.
+Pagination server-side dengan batas ukuran; hindari mengambil BLOB pada list. Pilih kolom eksplisit. Jangan cache data privat tanpa scope dan invalidation yang jelas.
+
+## Penamaan dan perubahan database
+
+- Schema awal menggunakan `dbo`. Nama tabel plural dengan PascalCase, misalnya `dbo.Orders`.
+- Stored procedure memakai pola `dbo.{Resources}_{Operation}`, misalnya `dbo.Orders_Create` dan `dbo.Orders_GetById`. Repository memanggil nama SP beserta schema secara eksplisit.
+- Simpan script dalam `database/migrations/` dengan nomor urut unik dan deskripsi kebab-case: `0001-create-orders.sql`, `0002-create-orders-procedures.sql`, `0003-alter-orders-create.sql`. Nomor menunjukkan urutan penerapan, bukan versi nama SP.
+- Terapkan script berdasarkan nomor dari kecil ke besar; prasyarat schema/tabel harus tersedia sebelum SP yang bergantung padanya. Periksa urutan yang sudah ada sebelum menambah nomor baru.
+- Script yang sudah diterapkan tidak diedit, dihapus, atau dinomori ulang. Perubahan tabel maupun SP berikutnya memakai script bernomor baru. Perintah `CREATE OR ALTER` pada SP tidak menjadi alasan mengubah script lama.
+- Seller Hub sudah memakai DbUp dan journal dbo.SellerBackendSchemaVersions melalui Seller.Database. Deployment tetap eksplisit; kompatibilitas script historis dijelaskan di bagian adopsi di bawah.
+- Untuk setiap perubahan, dokumentasikan prasyarat, dampak data dan kompatibilitas dengan versi API yang masih berjalan. Perubahan parameter/result set SP harus diselaraskan dengan mapping repository dan diuji di database terisolasi.
+- Jika penerapan gagal, hentikan urutan berikutnya, periksa perubahan yang sudah terjadi serta status transaksi/riwayat penerapan sebelum menentukan pemulihan. Jangan mengasumsikan seluruh script sudah rollback atau mengulangnya secara buta. Perbaikan pada perubahan yang sudah diterapkan menggunakan script baru; tindakan pemulihan yang berisiko kehilangan data perlu keputusan pengguna.
+
+Contoh Orders hanya ilustrasi penamaan; tidak menetapkan tabel atau domain bawaan. Tidak ada database live yang boleh diubah tanpa otorisasi. Keputusan ini dicatat dalam [ADR 0002](adr/0002-database-naming-and-migrations.md).
+
+## Adopsi Seller Hub dan status aktual
+
+Lihat [ADR 0013](adr/0013-seller-hub-starter-alignment.md). Satu host src/Seller.Api dengan Controllers. Komponen bersama ada di Common, connection factory di Infrastructure/Persistence, dan DI ada di Program.cs. /health adalah liveness infrastruktur di Common/Health; tidak memerlukan domain/UseCase bisnis. OpenAPI hanya Development. Feature bisnis mengikuti Features/{Feature}/{Operation} saat diperlukan, tanpa folder contoh kosong.
+
+Proyek tests/Seller.Api.Tests dipertahankan untuk kompatibilitas solution/scripts; test fondasi HTTP berada di Common dengan namespace mengikuti folder. Proyek baru unit/integration dibuat bila diperlukan, bukan mengganti nama proyek yang sudah ada tanpa kebutuhan.
+
+Tool src/Seller.Database memakai DbUp yang sudah terpasang. Script sumber berada di database/migrations. Script historis 001_SystemChecks_Get.sql dan LogicalName Seller.Commerce.Database.Scripts.001_SystemChecks_Get.sql dipertahankan persis; ini pengecualian migrasi yang mungkin telah diterapkan. Script baru mengikuti nomor 0002 dan seterusnya dengan deskripsi kebab-case, dijalankan dalam urutan numerik. Journal dbo.SellerBackendSchemaVersions tetap sama; migrasi tidak dijalankan otomatis saat startup API.
+
+UserSecretsId API seller-migration-backend-development dan migrator seller-hub-database-development tetap sama. Konfigurasi Authentication:Authority, Authentication:Audience dan ConnectionStrings:Backend tetap diperlukan startup. Jangan mencetak nilainya. SDK dan paket mengikuti global.json/project files; keterbatasan verifikasi dicatat di ALIGNMENT-REVIEW.md.

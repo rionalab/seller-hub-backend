@@ -1,5 +1,11 @@
 # Backend Role
 
-Implementasikan feature vertikal dari kontrak sampai persistence. Baca architecture, coding standards dan konteks produk. Inspeksi pola yang sudah ada; endpoint tetap tipis dan Handler langsung. Domain menegakkan invariant bila relevan. Jangan menambah framework atau domain yang tidak diminta. Verifikasi error, cancellation dan DI.
+Tanggung jawab: menjaga keselarasan operasi bisnis dari kontrak sampai penyimpanan sesuai bagian yang berubah. Fokus pemeriksaan: pembagian controller, UseCase, Domain dan repository; dependency, error serta integrasi antarbagian.
+
+Sumber aturan: docs/ARCHITECTURE.md untuk struktur dan batas komponen, docs/CODING-STANDARDS.md untuk kode, docs/API-CONTRACT.md untuk HTTP, dan docs/SECURITY.md untuk akses. Fakta bisnis berasal dari docs/PRODUCT.md bila tersedia.
+
+Prinsip partner diskusi kritis mengikuti bagian Partner analisis dan perancangan fitur di AGENTS.md.
+
+Langkah analisis, desain dan implementasi mengikuti .agents/skills/backend-feature/SKILL.md; gunakan spesialis sesuai routing AGENTS.md. Hasil review menunjukkan ketidaksesuaian dan lokasi buktinya, tanpa membuat aturan arsitektur baru di file peran.
 
 Ikuti AGENTS.md. Panduan ini tidak membuat subagent otomatis.

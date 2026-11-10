@@ -1,231 +1,43 @@
-# TODO & Status Seller Hub
+# Status dan TODO Seller Hub Backend
 
-Checklist dari fondasi proyek sampai implementasi produk. Status berdasarkan inspeksi checkout lokal pada 2 Oktober 2026; bukan status deployment atau isi GitHub.
+Panduan agent terbaru sudah diadopsi. Konteks bisnis berasal dari legacy; status di bawah mencerminkan kode aktif setelah penyelarasan, bukan deployment. Lihat [hasil pemeriksaan](ALIGNMENT-REVIEW.md), [produk](PRODUCT.md) dan [backlog bisnis](BUSINESS-BACKLOG.md).
 
-## Cara membaca dan memperbarui
+## Selesai pada perubahan ini
 
-- [x] Selesai untuk aktivitas yang tertulis: file/implementasi tersedia atau keputusan sudah dinyatakan pengguna.
-- [ ] Belum selesai. Label **Belum mulai**, **Perlu keputusan**, atau **Belum diverifikasi** menjelaskan kondisinya.
-- Folder kosong/catatan scope bukan implementasi fitur. Kode tersedia bukan bukti berhasil pada SQL Server/provider asli.
-- Tandai task implementasi selesai setelah contract, kode, dokumentasi dan pengujian yang relevan diperiksa. Catat verification gap terpisah.
-- User ikut menulis kode Identity; assistant membantu desain, langkah kecil dan review. Checklist ini tidak mengotorisasi implementasi seluruh fitur sekaligus.
-- Semua perubahan lokal dahulu. Tidak commit/push tanpa permintaan user.
+- [x] Pulihkan konteks bisnis dan visi tanpa membawa klaim implementasi lama.
+- [x] Terapkan panduan terbaru; tandai agent legacy sebagai arsip.
+- [x] Keluarkan slice login placeholder dan SystemChecks beserta struktur Modules dari kode aktif.
+- [x] Selaraskan fondasi Controllers, Common, Infrastructure dan DI di Program.cs.
+- [x] Pertahankan identitas migrasi dan konfigurasi lokal; tidak menjalankan SQL.
+- [x] Pisahkan kontrak aktif dari kontrak legacy; bukti verifikasi dicatat di ALIGNMENT-REVIEW.md.
 
-## Keputusan struktur terbaru
+## Kemampuan dasar
 
-Modular monolith: satu Seller.Api, Identity dan Commerce sebagai modul, satu Seller.Database dan satu Seller.Api.Tests. ADR 0003 menggantikan topologi service sebelumnya. Auth tetap bertahap, belum ada token/akun baru.
+| ID | Status aktif | Pekerjaan berikutnya |
+| --- | --- | --- |
+| BASE-01 | Sebagian: envelope/error, Controller liveness dan OpenAPI Development | Validasi dan kontrak feature bisnis; dokumentasikan outcome per operasi. |
+| BASE-02 | Sebagian: validasi JWT dan fallback authorization | Identity self-managed, ICurrentUser, permissions, seller/store scope, test akses bisnis. |
+| BASE-03 | Belum: audit data bisnis | Tetapkan cakupan/schema dan implementasikan melalui SP atomik bersama mutasi. |
+| BASE-04 | Sebagian: pencatatan error fondasi | Pilih provider/sink dan log proses bisnis, redaksi serta kebijakan gangguan. |
+| BASE-05 | Sebagian: trace ID response/error | Korelasi audit/request/job saat fitur dibuat. |
+| BASE-06 | Sebagian: konfigurasi startup bertipe | Parameter operasional dan pengelolaannya sesuai kebutuhan; UI admin belum dipilih. |
+| BASE-07 | Belum | Kebijakan retensi mengikuti penyimpanan terpilih; profil WIB/admin tidak otomatis berlaku. |
 
-## Ringkasan
+## Prioritas berikutnya
 
-| Tahap | Status |
-| --- | --- |
-| Panduan AI untuk pengembangan | Tersedia |
-| Scaffolding dan struktur Commerce | Tersedia |
-| Setup database lokal | Tool tersedia; SQL Server asli belum diverifikasi |
-| Baseline API/security | Tersedia; belum sertifikasi production |
-| Identity provider sendiri | Dipilih; modul input/validasi tersedia, verifikasi akun/token belum dibuat |
-| Login, sesi, role/permission bisnis | Belum mulai |
-| Products, Customers, Carts, Orders | Folder scope tersedia; implementasi belum mulai |
-| WhatsApp dan AI runtime | Belum mulai |
-| Platform Admin | Daftar fitur kasar; implementasi belum mulai |
-| Production deployment | Belum mulai |
+1. Pastikan lingkungan dapat memakai SDK yang dikunci pada global.json; verifikasi di versi tersebut masih diperlukan bila belum tersedia.
+2. Spesifikasikan konteks Seller: seller/store, membership, customer binding dan akses objek. Jangan mengarang model tenant.
+3. Pilih operasi Commerce pertama beserta kontrak dan acceptance criteria. Products, Customers, Carts dan Orders belum diimplementasikan.
+4. Bangun slice sesuai starter, termasuk audit untuk mutasi dan test negatif akses yang relevan.
 
-## 1. Setup AI untuk pengembangan
+Login Platform Admin ditunda. Self-managed Identity tetap arah produk; user ikut coding, agent membantu desain/review. WhatsApp, AI, Payment, Shipping, Seller Operations, CRM, Storefront, marketplace dan mobile mengikuti roadmap, bukan pekerjaan yang otomatis diotorisasi sekarang.
 
-Bagian ini adalah panduan coding untuk AI assistant, bukan AI yang membalas WhatsApp.
+## Verifikasi dan delivery yang belum tersedia
 
-- [x] Adopsi starter rionalab/dotnet-backend-starter.
-- [x] AGENTS.md: konteks proyek, stack dan routing instruksi.
-- [x] Panduan peran backend, database, security dan testing di .agents/.
-- [x] Skill repository backend-feature, api-endpoint, stored-procedure dan integration-test di .agents/skills/.
-- [x] PRODUCT.md, ARCHITECTURE.md, CODING-STANDARDS.md, API-CONTRACT.md dan SECURITY.md.
-- [x] Template ADR dan catatan keputusan struktur backend.
-- [x] Identitas Seller Hub; PUVA dipakai sebagai referensi teknis saja.
-- [x] Sepakati pola kerja Identity: user coding, assistant membantu desain/review; perubahan lokal dahulu.
+- [ ] Build/test pada SDK yang dikunci apabila lingkungan belum memenuhi.
+- [ ] SQL Server nyata: migrasi, mapping, rollback, least privilege dan kompatibilitas journal.
+- [ ] Provider identitas nyata, discovery dan rotasi key.
+- [ ] Authorization/ownership bisnis, logging lengkap dan audit data.
+- [ ] CI secrets/dependency/build/test, deployment, TLS/proxy dan operasi produksi.
 
-## 2. Scaffolding proyek
-
-- [x] Repo backend terpisah dan solution Seller.slnx.
-- [x] SDK .NET 10, nullable references, package version dan lock files.
-- [x] Project Seller.Api (satu host untuk seluruh modul).
-- [x] Project Seller.Database terpisah dari startup API.
-- [x] Project Seller.Api.Tests.
-- [x] .gitignore untuk build output dan konfigurasi lokal.
-- [x] Seluruh entry point .bat dikumpulkan di scripts/.
-- [x] scripts/build.bat, test.bat, run.bat, run-watch.bat dan generate-contract.bat.
-
-## 3. Struktur mengikuti PUVA
-
-- [x] src/Seller.Api/Modules/Commerce/ dan tests/Seller.Api.Tests/Modules/Commerce/.
-- [x] Minimal API dengan feature group dan operation Endpoint.cs + Handler.cs.
-- [x] DependencyInjection untuk registrasi service dan feature.
-- [x] Shared/Responses, Exceptions, Database, Configuration dan Validation.
-- [x] SQL Server melalui Dapper dan stored procedure; CancellationToken diteruskan.
-- [x] FluentValidation terdaftar; Request/Validator ditambahkan hanya ketika operasi punya input.
-- [x] Contoh slice SystemChecks lengkap: endpoint, handler, persistence dan SP.
-- [x] Folder scope Products, Customers, Carts dan Orders.
-- [ ] **Belum mulai:** implementasi bisnis pada keempat folder tersebut; saat ini masing-masing berisi README scope.
-
-## 4. Setup dan migrasi database
-
-- [x] DbUp dengan script bernomor, transaction per script dan journal dbo.SellerBackendSchemaVersions.
-- [x] Migrasi 001_SystemChecks_Get.sql tersedia.
-- [x] scripts/setup-db.bat dan database.ps1: wizard SQL lokal dengan Windows Authentication.
-- [x] Input server/nama database, pilihan sertifikat lokal dan pembuatan database jika belum ada.
-- [x] Simpan koneksi API dan migrator di User Secrets setelah migrasi sukses.
-- [x] scripts/deploy-db.bat memakai koneksi tersimpan atau override environment.
-- [x] Panduan onboarding/troubleshooting di DATABASE.md.
-- [x] Delapan skenario pengujian script lulus pada verifikasi sebelumnya di checkout ini; SQL dan penyimpanan secret memakai stub.
-- [ ] **Belum diverifikasi:** setup, CREATE DATABASE, migrasi ulang dan mapping Dapper pada SQL Server test asli.
-- [ ] **Belum mulai:** schema/SP bisnis; SP yang tersedia baru SystemChecks.
-- [ ] **Belum diverifikasi:** akun runtime dengan hak EXECUTE terpisah dari akun deployment untuk environment bersama.
-
-## 5. Baseline API dan security yang sudah tersedia
-
-- [x] Route lowercase/plural dengan prefix /api/v1.
-- [x] ApiResponse, AppMessages, exception handler dan error response terpusat.
-- [x] Validasi konfigurasi wajib saat startup.
-- [x] Validasi JWT issuer, audience, lifetime dan signature pada Commerce.
-- [x] Deny-by-default authorization dan policy teknis backend.read.
-- [x] CORS allowlist, global rate limit dan pengaturan transport/security headers dasar.
-- [x] Anonymous liveness /health dan OpenAPI development.
-- [x] OpenAPI dan koleksi Postman untuk endpoint yang tersedia.
-- [x] Dua belas tes HTTP/JWT lulus pada verifikasi sebelumnya; persistence memakai stub.
-- [ ] **Belum diverifikasi:** issuer asli, discovery dan rotasi signing key.
-- [ ] **Belum mulai:** role/permission bisnis, ownership dan isolasi data antar-seller.
-
-Commerce saat ini hanya memvalidasi token dari Authority yang dikonfigurasi. Ini bukan implementasi login atau penerbitan token.
-
-## 6. Rancangan Identity/Auth — fokus berikutnya
-
-- [x] User memilih membangun Identity provider sendiri.
-- [x] Scope coding awal disepakati: login Platform Admin; bukan registrasi publik admin.
-- [ ] **Perlu keputusan:** pisahkan admin platform, anggota seller, customer dan aplikasi layanan dalam model identitas.
-- [ ] **Perlu keputusan:** hubungan seller/store, membership dan apakah satu seller memiliki banyak store.
-- [ ] **Perlu keputusan:** komponen hashing/password dan penerbitan/validasi token standar yang dipakai.
-- [ ] **Perlu keputusan:** kontrak login, refresh, logout, me, forgot-password dan reset-password.
-- [ ] **Perlu keputusan:** umur token, penyimpanan token di browser, transport sesi serta proteksi yang sesuai.
-- [ ] **Perlu keputusan:** bootstrap admin pertama, MFA dan pemulihan akses.
-- [ ] **Perlu keputusan:** suspension/perubahan permission, pencabutan sesi dan access token yang masih berlaku.
-- [ ] Dokumentasikan keputusan Identity di ADR dan API-CONTRACT sebelum implementasi.
-
-Daftar endpoint pada diskusi masih rancangan, belum kontrak final atau API yang berjalan.
-
-## 7. Scaffolding Identity
-
-Update bertahap: modul `Identity` dan test project sudah dibuat untuk input/validasi login lokal saja. Lihat [AUTH-STEP-01.md](AUTH-STEP-01.md). Endpoint Development mengembalikan 400 atau 501; belum mengautentikasi akun. Daftar tahap lengkap di bawah belum seluruhnya selesai.
-
-- [x] Scaffold awal src/Seller.Api/Modules/Identity (Development-only input/validation).
-- [ ] **Belum mulai:** migrasi akun Identity di src/Seller.Database/Scripts/Identity (bukan project terpisah).
-- [x] Tes modul Identity pada Seller.Api.Tests dan registrasi project dalam solution untuk tahap input/validation.
-- [ ] Struktur Features/Authentication, Sessions, Users, Shared dan DependencyInjection.
-- [ ] Tambah schema/SP Identity melalui migrator bersama Seller.Database.
-- [ ] Pengelolaan signing key di luar repo, public-key publication/discovery sesuai protokol yang dipilih, serta rencana rotasi key.
-
-## 8. Akun, role dan permission
-
-- [ ] Rancang tabel akun, role, permission dan relasinya.
-- [ ] Rancang seller/store membership setelah model tenancy diputuskan.
-- [ ] Buat migrasi dan stored procedure Identity.
-- [ ] Implementasikan hashing dan verifikasi password menggunakan komponen teruji.
-- [ ] Bootstrap admin pertama tanpa kredensial bawaan.
-- [ ] Audit perubahan akun, role, permission dan status akses.
-
-## 9. Login dan profil admin
-
-- [ ] Validasi request login serta status akun.
-- [ ] Pembatasan percobaan login dan respons yang tidak membocorkan keberadaan akun.
-- [ ] Penerbitan access token dengan claim yang dibutuhkan, issuer, audience dan expiry.
-- [ ] Endpoint profil dan permission pengguna saat ini.
-- [ ] Tes sukses, kredensial salah, akun nonaktif, input invalid dan throttling.
-
-## 10. Sesi, recovery dan MFA
-
-- [ ] Simpan hash refresh token dan metadata sesi.
-- [ ] Refresh-token rotation dan penanganan reuse secara atomik.
-- [ ] Logout sesi saat ini dan seluruh sesi.
-- [ ] Terapkan aturan reset password/suspension terhadap sesi aktif.
-- [ ] Forgot/reset password dengan respons aman dan token sekali pakai.
-- [ ] MFA admin dan recovery sebelum production.
-- [ ] Tes expiry, reuse, concurrent refresh, pencabutan dan recovery.
-
-## 11. Integrasi Identity ke Commerce
-
-- [ ] Konfigurasikan Commerce untuk memvalidasi token provider Identity milik kita.
-- [ ] Tentukan serta terapkan permission bisnis per operasi.
-- [ ] Validasi seller/store membership dan resource ownership di backend.
-- [ ] Tes 401, 403, akses lintas seller/customer, issuer/audience salah dan key rotation.
-- [ ] Perbarui contract, contoh Postman dan dokumentasi onboarding.
-
-## 12. Fondasi bisnis Commerce
-
-- [ ] Tetapkan kontrak, schema/SP, aturan tenant dan acceptance criteria tiap feature sebelum coding.
-- [ ] Products: pencarian, detail, varian dan ketersediaan stok.
-- [ ] Customers: identitas serta pemetaan kontak dalam konteks seller.
-- [ ] Carts: lihat, tambah, ubah dan hapus item.
-- [ ] Orders: buat, lihat, status dan pembatalan.
-- [ ] Putuskan harga/currency, reservasi stok, idempotency dan lifecycle order; PendingPayment baru usulan awal.
-- [ ] Uji isolasi seller/customer dan konsistensi transaksi pada SQL Server test asli.
-
-## 13. Auth integrasi eksternal (opsional, bukan syarat antarmodul)
-
-Ditunda sampai ada client/service eksternal yang nyata. Komunikasi antarmodul dalam monolith tidak memerlukan client credentials.
-
-- [ ] Daftarkan WA Service sebagai aplikasi layanan, terpisah dari akun admin.
-- [ ] Implementasikan alur client credentials memakai komponen/protokol standar.
-- [ ] Scope/audience minimum serta batas akses seller bagi token layanan.
-- [ ] Rotasi dan pencabutan kredensial layanan.
-- [ ] Tetapkan bagaimana konteks seller/customer diteruskan dan diverifikasi; token layanan tidak otomatis memberi akses semua customer.
-- [ ] Tes kredensial salah/dicabut, scope salah, dan pemalsuan konteks seller/customer.
-
-## 14. Integrasi WhatsApp
-
-- [ ] **Perlu keputusan:** provider WhatsApp; penjelasan sebelumnya mengasumsikan Cloud API resmi Meta.
-- [ ] Buat modul WhatsApp dalam aplikasi; worker terpisah hanya bila ada kebutuhan dan keputusan baru.
-- [ ] Simpan kredensial provider di secret storage.
-- [ ] Verifikasi awal webhook serta autentisitas setiap delivery sesuai provider.
-- [ ] Mapping nomor bisnis penerima ke seller/store terdaftar.
-- [ ] Mapping pengirim ke customer dalam konteks seller.
-- [ ] Deduplication/idempotency webhook dan pengelolaan retry.
-- [ ] Panggil kontrak aplikasi Commerce in-process dengan konteks seller/customer tervalidasi; jangan membuka database ke AI.
-- [ ] Pengiriman balasan WhatsApp dan penanganan kegagalan.
-- [ ] Tes end-to-end dengan akun/provider test.
-
-## 15. AI runtime untuk WhatsApp
-
-- [ ] **Perlu keputusan:** model/provider LLM dan kebijakan penyimpanan percakapan.
-- [ ] Conversation context dan tool calling melalui kontrak aplikasi Commerce.
-- [ ] Allowlist tool serta validasi argument; akses tidak ditentukan oleh instruksi pengguna/LLM.
-- [ ] Harga, stok, customer dan status order berasal dari backend yang berwenang.
-- [ ] Konfirmasi aksi transaksi, batas biaya/pemakaian dan human handover.
-- [ ] Evaluasi jawaban, prompt injection, akses lintas seller dan kegagalan layanan.
-
-## 16. Platform Admin — backlog kasar, belum implementasi
-
-Daftar ini adalah cakupan produk awal untuk dirinci, bukan janji semua masuk MVP atau satu microservice per menu.
-
-- [ ] Seller Management: registration, verification, activation, suspension dan profile.
-- [ ] Subscription: plans, billing, invoice dan usage.
-- [ ] Platform Monitoring: stores, orders, transactions dan system health operasional.
-- [ ] AI Management: usage, token/cost, model configuration dan safety.
-- [ ] Integration Management: WhatsApp, payment gateway, shipping dan marketplace.
-- [ ] Support: tickets dan seller issues.
-- [ ] Analytics: active sellers, GMV, MRR, churn dan AI usage; definisi metrik belum ditetapkan.
-- [ ] Pertimbangkan usulan tambahan: audit, akses admin, quota/entitlements dan kebijakan data/privacy.
-
-Liveness /health yang sudah tersedia belum memenuhi seluruh Platform Monitoring.
-
-## 17. Kesiapan delivery/production
-
-- [ ] Sinkronisasi OpenAPI/Postman setiap endpoint bertambah atau berubah.
-- [ ] SQL integration tests, migrasi dan verifikasi least-privilege.
-- [ ] Review secret/log redaction, authorization dan boundary data untuk fitur nyata.
-- [ ] Konfigurasi TLS/proxy, key rotation, distributed throttling sesuai deployment.
-- [ ] Recovery/backup, pemantauan, alert dan prosedur operasi.
-- [ ] CI/CD dan deployment setelah diminta/disepakati; belum dibuat.
-
-## Langkah terdekat
-
-Selesaikan keputusan dan kontrak pada tahap 6 bersama user, lalu bantu user menulis scaffolding Identity (tahap 7) secara bertahap. Jangan menandai provider selesai hanya karena Commerce sudah bisa memvalidasi JWT.
-
-Referensi: [Product](PRODUCT.md), [Architecture](ARCHITECTURE.md), [API contract](API-CONTRACT.md), [Database setup](DATABASE.md), [Verification gaps](SECURITY-REVIEW.md).
+[IMPROVEMENT-PLAN.md](IMPROVEMENT-PLAN.md) adalah riwayat perbaikan blueprint, bukan checklist implementasi Seller Hub. Folder legacy menyimpan status historis untuk penelusuran saja. Tidak commit/push tanpa permintaan pengguna.

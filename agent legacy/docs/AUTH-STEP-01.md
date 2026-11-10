@@ -1,5 +1,7 @@
 # Auth tahap 1: input dan validasi
 
+Prioritas diperbarui 10 November 2026: user memilih Commerce Foundation dahulu; kelanjutan login Platform Admin ditunda. Instruksi tahap berikutnya di bawah berlaku ketika pekerjaan Identity dilanjutkan, bukan sebagai tugas coding terdekat. Lihat [ADR 0004](adr/0004-commerce-first-priority.md).
+
 Tahap belajar lokal, bukan login yang sudah berfungsi. Identity dan Commerce adalah modul dalam satu Seller.Api. Tidak ada akses SQL, akun, password hash, token, sesi atau role pada tahap ini. Endpoint sementara hanya dipetakan di Development; di Production route tidak dipetakan dan request anonymous mendapat 401 dari fallback authentication. Jangan deploy skeleton ini sebagai Identity provider.
 
 ## Menjalankan dan debug

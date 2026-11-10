@@ -13,115 +13,25 @@
     "/health": {
       "get": {
         "tags": [
-          "Seller.Api"
+          "Health"
         ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
-              "application/json": {
+              "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                  "$ref": "#/components/schemas/ApiResponseOfHealthResponse"
                 }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/authentications": {
-      "post": {
-        "tags": [
-          "Authentication"
-        ],
-        "operationId": "Authentications_Login",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Request"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "400": {
-            "description": "Bad Request",
-            "content": {
+              },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                  "$ref": "#/components/schemas/ApiResponseOfHealthResponse"
                 }
-              }
-            }
-          },
-          "501": {
-            "description": "Not Implemented",
-            "content": {
-              "application/json": {
+              },
+              "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/system-checks": {
-      "get": {
-        "tags": [
-          "SystemChecks"
-        ],
-        "operationId": "SystemChecks_Get",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfSystemCheckResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseOfObject"
+                  "$ref": "#/components/schemas/ApiResponseOfHealthResponse"
                 }
               }
             }
@@ -154,35 +64,7 @@
           }
         }
       },
-      "ApiResponseOfObject": {
-        "required": [
-          "success",
-          "message",
-          "data",
-          "errors",
-          "traceId"
-        ],
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean"
-          },
-          "message": {
-            "type": "string"
-          },
-          "data": { },
-          "errors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApiError"
-            }
-          },
-          "traceId": {
-            "type": "string"
-          }
-        }
-      },
-      "ApiResponseOfSystemCheckResponse": {
+      "ApiResponseOfHealthResponse": {
         "required": [
           "success",
           "message",
@@ -204,7 +86,7 @@
                 "type": "null"
               },
               {
-                "$ref": "#/components/schemas/SystemCheckResponse"
+                "$ref": "#/components/schemas/HealthResponse"
               }
             ]
           },
@@ -219,36 +101,14 @@
           }
         }
       },
-      "Request": {
-        "type": "object",
-        "properties": {
-          "username": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "password": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        }
-      },
-      "SystemCheckResponse": {
+      "HealthResponse": {
         "required": [
-          "status",
-          "checkedAtUtc"
+          "status"
         ],
         "type": "object",
         "properties": {
           "status": {
             "type": "string"
-          },
-          "checkedAtUtc": {
-            "type": "string",
-            "format": "date-time"
           }
         }
       }
@@ -256,13 +116,7 @@
   },
   "tags": [
     {
-      "name": "Seller.Api"
-    },
-    {
-      "name": "Authentication"
-    },
-    {
-      "name": "SystemChecks"
+      "name": "Health"
     }
   ]
 }

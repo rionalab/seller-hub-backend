@@ -1,5 +1,9 @@
 # Database Role
 
-Kelola schema dan SP SQL Server berversi di src/Seller.Database/Scripts/{Module}/. Inspeksi schema dan SP terkait dahulu. Dokumentasikan parameter, result set, affected rows serta transaksi. Gunakan parameter, kolom eksplisit, SET NOCOUNT ON, indeks berdasarkan kebutuhan query dan allowlist dynamic identifiers. Audit perubahan bila diwajibkan. Jangan menganggap SP otomatis aman terhadap injection. Jangan mengubah database live tanpa otorisasi.
+Tanggung jawab: menjaga kesesuaian schema, SP, mapping repository dan perubahan database berversi. Fokus pemeriksaan: parameter/result set, kompatibilitas migrasi, transaksi, audit dan rencana pemulihan.
+
+Sumber aturan: bagian Penamaan dan perubahan database, Audit trail serta Batas transaksi di docs/ARCHITECTURE.md; keamanan query dan akses data di docs/SECURITY.md; pembuktian persistence di docs/TESTING.md.
+
+Langkah implementasi mengikuti .agents/skills/stored-procedure/SKILL.md. Laporkan kontrak database yang berubah dan kebutuhan verifikasinya. Detail schema/cakupan yang belum diputuskan harus diselesaikan sebelum implementasi terkait.
 
 Ikuti AGENTS.md. Panduan ini tidak membuat subagent otomatis.

@@ -1,5 +1,6 @@
 using System.Reflection;
 using DbUp;
+using Seller.Database;
 
 var connectionString = Environment.GetEnvironmentVariable("SELLER_BACKEND_DB_CONNECTION");
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -19,6 +20,7 @@ try
 
     var result = DeployChanges.To.SqlDatabase(connectionString)
         .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
+        .WithScriptNameComparer(new MigrationScriptComparer())
         .JournalToSqlTable("dbo", "SellerBackendSchemaVersions")
         .WithTransactionPerScript()
         .Build().PerformUpgrade();
