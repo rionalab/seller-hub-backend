@@ -17,3 +17,7 @@ Gunakan SDK sesuai global.json. Konfigurasi Authentication:Authority (issuer HTT
 Kontrak aktif: GET /health (anonymous, tanpa akses DB) dan GET /openapi/v1.json hanya Development. Route login placeholder dan SystemChecks lama sudah diarsipkan. Belum ada endpoint bisnis; fallback authorization tetap berlaku.
 
 Folder agent legacy/ menyimpan sejarah panduan/kontrak/kode dan tidak ikut solution. [ADR 0013](docs/adr/0013-seller-hub-starter-alignment.md) menjelaskan perubahan dan pengecualian migrasi historis. [Setup](docs/SETUP.md) tetap panduan bootstrap/adopsi; jangan scaffold ulang proyek ini.
+
+## Sumber kebutuhan bersama
+
+Checkout [seller-hub-specs](../seller-hub-specs/README.md) sejajar dengan backend dan frontend. AGENTS.md secara eksplisit merujuk kebutuhan bersama. Dokumen produk lokal hanya penunjuk; standar teknis, kontrak API dan hasil verifikasi tetap milik backend.

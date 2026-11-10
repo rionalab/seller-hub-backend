@@ -41,3 +41,7 @@ Login Platform Admin ditunda. Self-managed Identity tetap arah produk; user ikut
 - [ ] CI secrets/dependency/build/test, deployment, TLS/proxy dan operasi produksi.
 
 [IMPROVEMENT-PLAN.md](IMPROVEMENT-PLAN.md) adalah riwayat perbaikan blueprint, bukan checklist implementasi Seller Hub. Folder legacy menyimpan status historis untuk penelusuran saja. Tidak commit/push tanpa permintaan pengguna.
+
+## Koordinasi fitur
+
+Status BE/FE/integrasi berada di [FEATURE-STATUS.md](../../seller-hub-specs/docs/FEATURE-STATUS.md). Dokumen ini mencatat pekerjaan teknis BE; keputusan bisnis dan prioritas baru diperbarui pada sumber bersama. Pemisahan repository dokumentasi tidak mengubah hasil verifikasi runtime sebelumnya.

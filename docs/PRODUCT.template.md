@@ -1,3 +1,5 @@
+> Referensi template starter untuk proyek lain. Seller Hub memakai ../seller-hub-specs/docs/PRODUCT.md (dari root repository); jangan menghasilkan salinan lokal.
+
 # Product Context Template
 
 Salin menjadi PRODUCT.md pada proyek baru. Ganti tiap [ISI]; keputusan belum dibuat ditulis Belum diputuskan. Jangan membawa domain proyek lain otomatis.

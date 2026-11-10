@@ -6,7 +6,7 @@ Dokumen ini adalah panduan starter yang diadopsi Seller Hub. Repository ini suda
 
 1. Gunakan starter sebagai template pada repository tujuan yang sudah ditentukan pengguna. Periksa lokasi tujuan dan isi yang sudah ada sebelum menyalin; jangan menimpa pekerjaan lokal atau membawa domain proyek lain.
 2. Baca [AGENTS.md](../AGENTS.md), [Architecture](ARCHITECTURE.md) dan [Coding Standards](CODING-STANDARDS.md). Jalankan agent dari root repository tujuan.
-3. Buat PRODUCT.md dari [template produk](PRODUCT.template.md) bila belum ada. Isi fakta yang diketahui; tulis Belum diputuskan untuk sisanya. Jangan mengganti PRODUCT.md yang sudah ada dengan template.
+3. Untuk Seller Hub, checkout seller-hub-specs sejajar dengan backend dan baca [produk bersama](../../seller-hub-specs/docs/PRODUCT.md). Jangan membuat salinan PRODUCT dari template di backend. Template hanya referensi adopsi proyek lain.
 4. Petakan [kemampuan dasar](BASELINE-FEATURES.md) ke backlog sesuai cakupan proyek. Detail logging/audit diputuskan ketika implementasinya diperlukan; profil pada reference/ hanya berlaku jika diadopsi secara eksplisit.
 
 Panduan peran .agents/*.md menentukan tanggung jawab dan fokus pemeriksaan. Skill pada .agents/skills/{name}/SKILL.md berisi langkah tugas. File peran tidak membuat subagent otomatis. Jika lingkungan tidak menampilkan skill repository, baca file SKILL.md terkait secara eksplisit; jangan menganggap skill ini sudah terpasang secara personal.
@@ -98,3 +98,7 @@ Implementasi CI baru dinyatakan tersedia setelah ada konfigurasi di proyek dan b
 ## Update standar
 
 Menyalin template menghasilkan snapshot. Perubahan starter tidak otomatis memperbarui repository turunan; review diff dan terapkan perubahan yang relevan. Pertahankan keputusan khusus proyek ketika menyelaraskan panduannya.
+
+## Workspace Seller Hub
+
+Ikuti [peta sumber bersama](../../seller-hub-specs/docs/REPOSITORY-MAP.md). Clone specs, backend dan frontend sebagai folder sejajar. Remote specs belum ditetapkan; jangan menebak URL. Perubahan bisnis berada di specs; kontrak HTTP tetap di backend, dan FE merujuknya.
