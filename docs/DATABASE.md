@@ -1,5 +1,30 @@
 # Database ownership and deployment
 
+## Script mana yang dipakai?
+
+- **setup-db.bat**: dijalankan developer untuk setup pertama kali atau mengganti koneksi lokal. Ini sekaligus menjalankan migration, bukan hanya menyimpan credential.
+- **deploy-db.bat**: dijalankan developer ketika ada migration baru, memakai koneksi yang sudah dikonfigurasi.
+- **database.ps1**: script internal yang dipanggil kedua file di atas; tidak perlu dijalankan langsung.
+- **Seller.Database**: program .NET yang menjalankan DbUp. Library `dbup-sqlserver` sudah direferensikan di project; tidak perlu install manual atau membuka Visual Studio.
+
+Alur: `.bat` → `database.ps1` → `Seller.Database` → DbUp → SQL Server. API tidak ikut menjalankan migration. Daftar seluruh script, termasuk build/run/test dan script yang tidak aktif, ada di [scripts/README.md](../scripts/README.md).
+
+## Memastikan setup berhasil
+
+1. Dari root repository, jalankan `dotnet --version`. Jika muncul SDK-not-found, setup belum bisa berjalan; cocokkan SDK terpasang (`dotnet --list-sdks`) dengan `global.json`. Error ini belum menguji koneksi SQL Server.
+2. Jalankan setup dan tunggu pesan `Database migrations completed.`, diikuti `Setup selesai. Koneksi API dan migrator tersimpan di User Secrets, di luar repository.` Pesan terakhir menandakan migration dan penyimpanan kedua konfigurasi selesai untuk target saat itu.
+3. Untuk pemeriksaan read-only tambahan, buka database tujuan di SSMS dan lihat tabel `dbo.SellerBackendSchemaVersions`. Nama script yang berhasil diterapkan harus tercatat. Stored procedure dapat dilihat di Programmability → Stored Procedures; refresh daftar setelah deployment.
+
+Database yang sudah ada, file konfigurasi yang tersimpan, atau endpoint `/health` yang sukses saja bukan bukti seluruh migration selesai. `/health` tidak mengakses DB. deploy-db.bat juga bukan tes koneksi read-only: script itu akan menerapkan semua migration pending.
+
+Jika migration gagal, koneksi baru belum disimpan oleh setup. Jika yang gagal justru penyimpanan User Secrets setelah migration sukses, database bisa sudah berubah dan salah satu konfigurasi bisa sudah tersimpan; baca pesan error sebelum mengulang. Jangan membagikan isi User Secrets atau connection string yang mengandung credential.
+
+## Menambahkan migration
+
+Simpan file SQL di `database/migrations/` dengan nomor urut unik dan deskripsi kebab-case, lalu jalankan deploy-db.bat. Periksa nomor seluruh file terlebih dahulu: prefix `002` dan `0002` sama-sama berarti urutan 2, sehingga jangan dipakai untuk dua migration berbeda. Script baru otomatis disertakan saat migrator dibangun. Script yang sudah diterapkan tidak diedit, dihapus atau diganti nama; perubahan SP berikutnya memakai file baru, misalnya dengan `CREATE OR ALTER PROCEDURE`.
+
+Jangan menjalankan file migration manual di SSMS untuk alur normal karena journal DbUp tidak ikut diperbarui. Deploy memilih environment variable `SELLER_BACKEND_DB_CONNECTION` lebih dahulu, baru koneksi tersimpan, dan tidak meminta konfirmasi target.
+
 ## Developer baru: setup satu kali
 
 Prerequisite: Windows, .NET SDK sesuai global.json, SQL Server sudah terpasang dan berjalan, dan akun Windows punya akses ke instance tersebut.
@@ -28,6 +53,8 @@ scripts\deploy-db.bat
 ```
 
 Tidak perlu set ulang connection string. Jalankan setup-db.bat lagi untuk mengganti server/database lokal.
+
+Jika setup atau deploy gagal, wrapper `.bat` menunggu tombol ditekan agar pesan error tetap terlihat saat dibuka melalui double-click. Kode keluar kegagalan tetap dipertahankan. Untuk otomasi gunakan `scripts\deploy-db.bat --no-pause` (setup juga menerima `--no-pause`, tetapi wizard tetap interaktif). Proses sukses tidak memakai jeda.
 API berjalan melalui scripts\run.bat; konfigurasi Authentication:Authority dan Authentication:Audience tetap wajib dan terpisah dari setup DB.
 
 ## Lokasi konfigurasi

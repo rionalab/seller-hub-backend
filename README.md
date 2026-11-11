@@ -6,6 +6,8 @@ Panduan agent ada di [AGENTS.md](AGENTS.md). Proyek mengadopsi starter Controlle
 
 ## Menjalankan fondasi
 
+Mulai dari [panduan script untuk developer](scripts/README.md) untuk memilih perintah yang perlu dijalankan dan membedakannya dari script internal. Untuk koneksi dan migration, baca [panduan database](docs/DATABASE.md).
+
 Gunakan SDK sesuai global.json. Konfigurasi Authentication:Authority (issuer HTTPS), Authentication:Audience dan ConnectionStrings:Backend melalui environment atau User Secrets API yang sudah ada. Jangan mengisi kredensial ke repository. Provider login belum dibuat; konfigurasi JWT bukan penerbitan token.
 
 - scripts/build.bat: build solution.
