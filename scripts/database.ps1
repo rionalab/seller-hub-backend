@@ -57,7 +57,7 @@ try {
         $server = Read-Value 'SQL Server (contoh localhost, .\SQLEXPRESS, (localdb)\MSSQLLocalDB)' 'localhost'
         $serverHost = (($server -split '\\', 2)[0] -split ',', 2)[0]
         if ($serverHost -notin @('.', '(local)', '(localdb)', 'localhost', '127.0.0.1', $env:COMPUTERNAME)) {
-            throw 'Wizard hanya untuk server lokal. Lihat docs/DATABASE.md untuk SQL Authentication atau server bersama.'
+            throw 'Wizard hanya untuk server lokal. Lihat ../seller-hub-specs/docs/BE/DATABASE.md untuk SQL Authentication atau server bersama.'
         }
         $database = Read-Value 'Nama database development' 'SellerCommerceDb'
         if ($database -in @('master', 'model', 'msdb', 'tempdb')) {

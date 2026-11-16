@@ -39,4 +39,4 @@ Tidak perlu menjalankan deploy lagi tepat setelah setup sukses jika tidak ada mi
 
 Kedua wrapper DB berhenti menunggu tombol jika gagal, sehingga error bisa dibaca saat double-click. Untuk otomasi, gunakan `deploy-db.bat --no-pause`. Opsi yang sama pada setup hanya menghilangkan jeda error; pertanyaan wizard tetap ada. Script lain tidak memiliki jeda tersebut.
 
-Detail koneksi, credential, pemeriksaan hasil dan troubleshooting: [Panduan database](../docs/DATABASE.md).
+Detail koneksi, credential, pemeriksaan hasil dan troubleshooting: [Panduan database](../../seller-hub-specs/docs/BE/DATABASE.md).
