@@ -13,4 +13,4 @@ Untuk tugas endpoint saja, batasi pekerjaan pada kontrak dan implementasi yang d
 4. Implementasikan controller tipis yang memanggil UseCase dan meneruskan CancellationToken.
 5. Selaraskan response dan mapping validation/exception, termasuk framework errors, dengan bagian Response standar di docs/API-CONTRACT.md.
 6. Dokumentasikan OpenAPI dan breaking changes; regenerate client hanya jika toolchain tersedia.
-7. Pilih test melalui .agents/testing.md; gunakan integration-test bila binding, pipeline HTTP, status, response atau policy perlu diverifikasi. Jangan mewajibkan database bila boundary yang diuji tidak menyentuh persistence. Laporkan perubahan kontrak dan batas verifikasi.
+7. Pilih test melalui docs/TESTING.md; gunakan integration-test bila binding, pipeline HTTP, status, response atau policy perlu diverifikasi. Jangan mewajibkan database bila boundary yang diuji tidak menyentuh persistence. Laporkan perubahan kontrak dan batas verifikasi.

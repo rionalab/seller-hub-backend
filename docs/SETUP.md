@@ -9,7 +9,7 @@ Dokumen ini adalah panduan starter yang diadopsi Seller Hub. Repository ini suda
 3. Untuk Seller Hub, checkout seller-hub-specs sejajar dengan backend dan baca [produk bersama](../../seller-hub-specs/docs/PRODUCT.md). Jangan membuat salinan PRODUCT dari template di backend. Template hanya referensi adopsi proyek lain.
 4. Petakan [kemampuan dasar](BASELINE-FEATURES.md) ke backlog sesuai cakupan proyek. Detail logging/audit diputuskan ketika implementasinya diperlukan; profil pada reference/ hanya berlaku jika diadopsi secara eksplisit.
 
-Panduan peran .agents/*.md menentukan tanggung jawab dan fokus pemeriksaan. Skill pada .agents/skills/{name}/SKILL.md berisi langkah tugas. File peran tidak membuat subagent otomatis. Jika lingkungan tidak menampilkan skill repository, baca file SKILL.md terkait secara eksplisit; jangan menganggap skill ini sudah terpasang secara personal.
+Routing di AGENTS.md menentukan fokus pemeriksaan dan panduan untuk tiap tugas. Skill pada .agents/skills/{name}/SKILL.md berisi langkah tugas. Jika lingkungan tidak menampilkan skill repository, baca file SKILL.md terkait secara eksplisit; jangan menganggap skill ini sudah terpasang secara personal.
 
 ## Workflow bootstrap runtime
 
@@ -90,8 +90,8 @@ Implementasi CI baru dinyatakan tersedia setelah ada konfigurasi di proyek dan b
 - Baca AGENTS.md dan docs/SETUP.md. Bootstrap proyek pada repository tujuan yang saya tentukan; gunakan keputusan yang sudah tersedia dan tanyakan keputusan yang menghalangi scaffold.
 - Gunakan $backend-feature untuk implementasi feature sesuai PRODUCT.md dan acceptance criteria berikut ...
 - Gunakan $api-endpoint untuk perubahan kontrak endpoint berikut ... tanpa memperluas domain.
-- Baca .agents/testing.md dan docs/TESTING.md untuk unit test UseCase berikut ...
-- Baca .agents/security.md untuk review perubahan berikut ...; catat bukti dan batas pemeriksaan.
+- Baca docs/TESTING.md untuk unit test UseCase berikut ...
+- Baca docs/SECURITY.md untuk review perubahan berikut ...; catat bukti dan batas pemeriksaan.
 - Gunakan $stored-procedure untuk membuat SP paging sesuai schema berikut ...
 - Gunakan $integration-test untuk memverifikasi endpoint ... termasuk forbidden dan konflik.
 

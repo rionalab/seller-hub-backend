@@ -5,7 +5,7 @@ description: Add or run integration tests for ASP.NET HTTP pipelines and SQL Ser
 
 # integration-test
 
-1. Baca AGENTS.md, .agents/testing.md, docs/TESTING.md, kontrak serta implementasi yang ditargetkan.
+1. Baca AGENTS.md, docs/TESTING.md, kontrak serta implementasi yang ditargetkan.
 2. Inspeksi framework/fixture test yang sudah dipakai; jangan install framework baru diam-diam.
 3. Ikuti pemilihan boundary di docs/TESTING.md: WebApplicationFactory atau host test untuk HTTP, SQL Server terisolasi untuk repository/SP, atau keduanya jika alur gabungan diperlukan. HTTP dengan dependency pengganti hanya membuktikan boundary HTTP yang dipilih.
 4. Pilih skenario pada bagian Test akses negatif sebagai kriteria selesai di docs/TESTING.md: belum login, policy tidak terpenuhi, ownership/tenant salah dan field sensitif sesuai perubahan. Sertakan akses yang diizinkan sebagai pembanding. Gunakan identity test yang jelas; jangan menonaktifkan authorization global agar test lulus. Bedakan handler authentication test dari verifikasi token nyata.

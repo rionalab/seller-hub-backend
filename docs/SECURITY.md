@@ -20,7 +20,7 @@ Perubahan dokumentasi/format tanpa dampak perilaku tidak mewajibkan pengujian ke
 
 Jika model akses atau fakta produk yang diperlukan belum tersedia, tanyakan kepada pengguna sebelum menetapkan kebijakan; lanjutkan inspeksi independen yang tidak bergantung pada jawaban. Jangan menganggap contoh sebagai permissions atau model tenant produk.
 
-Saat selesai, laporkan pemeriksaan yang relevan beserta bukti lokasi/hasil, temuan dan bagian yang belum dapat diperiksa. Bedakan inspeksi kode, pengujian yang benar-benar dijalankan, dan persyaratan yang baru terdokumentasi. Untuk review khusus atau penelusuran temuan, gunakan .agents/security.md. Ikuti bagian Penanganan temuan untuk tingkat dampak, status dan penerimaan risiko.
+Saat selesai, laporkan pemeriksaan yang relevan beserta bukti lokasi/hasil, temuan dan bagian yang belum dapat diperiksa. Bedakan inspeksi kode, pengujian yang benar-benar dijalankan, dan persyaratan yang baru terdokumentasi. Untuk review khusus atau penelusuran temuan, ikuti routing keamanan di AGENTS.md. Ikuti bagian Penanganan temuan untuk tingkat dampak, status dan penerimaan risiko.
 
 ## Pembagian enforcement akses
 

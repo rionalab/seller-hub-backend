@@ -5,7 +5,7 @@ description: Create, repair or optimize SQL Server stored procedures used by Dap
 
 # stored-procedure
 
-1. Baca AGENTS.md, .agents/database.md, bagian Penamaan dan perubahan database di docs/ARCHITECTURE.md, docs/SECURITY.md dan schema/SP/repository terkait.
+1. Baca AGENTS.md, bagian Penamaan dan perubahan database di docs/ARCHITECTURE.md, docs/SECURITY.md dan schema/SP/repository terkait.
 2. Tetapkan parameter tipe/ukuran, nullability, output/result set, affected rows dan error semantics. Jangan menebak schema.
 3. Siapkan perubahan sesuai aturan migrasi di docs/ARCHITECTURE.md, termasuk prasyarat, urutan dan status script yang sudah diterapkan. Gunakan CREATE OR ALTER bila target mendukungnya, SET NOCOUNT ON dan kolom eksplisit.
 4. Periksa query dan dynamic SQL terhadap bagian SQL di docs/SECURITY.md.

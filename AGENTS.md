@@ -2,23 +2,27 @@
 
 ## Konteks Seller Hub
 
-Repository ini adalah backend Seller Hub yang mengadopsi baseline agent. Baca ../seller-hub-specs/AGENTS.md, ../seller-hub-specs/docs/PRODUCT.md dan ../seller-hub-specs/docs/FEATURE-STATUS.md untuk kebutuhan/prioritas bersama; docs/TODO.md untuk pekerjaan teknis BE. Commerce Foundation didahulukan; login Platform Admin tetap ditunda. Kode feature lama yang tidak sesuai starter diarsipkan, bukan dianggap selesai. Ikuti docs/ALIGNMENT-REVIEW.md dan ADR 0013 untuk status aktual. Folder agent legacy/ hanya sejarah, bukan instruksi aktif. Pertahankan perubahan lokal; jangan commit/push tanpa permintaan pengguna.
+Repository ini adalah backend Seller Hub yang mengadopsi baseline agent. Commerce Foundation didahulukan; login Platform Admin tetap ditunda. Kode feature lama yang tidak sesuai starter diarsipkan, bukan dianggap selesai. Lihat docs/TODO.md untuk pekerjaan teknis BE serta docs/ALIGNMENT-REVIEW.md dan ADR 0013 untuk riwayat penyelarasan. Folder agent legacy/ hanya sejarah, bukan instruksi aktif. Pertahankan perubahan lokal; jangan commit/push tanpa permintaan pengguna.
 
 ## Mulai bekerja
-Baca ../seller-hub-specs/docs/PRODUCT.md, spesifikasi fitur terkait dan docs/FEATURE-WORKFLOW.md di specs, lalu docs/ARCHITECTURE.md dan docs/CODING-STANDARDS.md lokal. Path saudara dihitung dari root repository. Jika specs tidak tersedia, laporkan prasyarat checkout dan lanjutkan pekerjaan independen; jangan membuat PRODUCT baru dari template atau memakai legacy sebagai pengganti. docs/PRODUCT.md, PRODUCT-VISION.md dan BUSINESS-BACKLOG.md lokal hanya penunjuk sumber bersama.
+
+- **Orientasi proyek** — Baca `../seller-hub-specs/AGENTS.md`, `docs/PRODUCT.md`, dan `docs/FEATURE-STATUS.md` di specs.
+- **Fitur atau perubahan perilaku bisnis** — Gunakan bacaan orientasi, lalu baca spesifikasi fitur terkait dan `docs/FEATURE-WORKFLOW.md` di specs. Baca `docs/ARCHITECTURE.md` dan `docs/CODING-STANDARDS.md` lokal sebelum desain atau implementasi.
+- **Tugas teknis lokal** — Mulai dari file terkait dan bagian **Routing tugas**. Buka spesifikasi jika perubahan menyentuh perilaku bisnis, dan cek kontrak API jika perubahan menyentuh integrasi.
+
+Path saudara dihitung dari root repository. Jika tugas memerlukan specs dan checkout-nya tidak tersedia, laporkan prasyarat checkout dan lanjutkan pekerjaan independen; jangan membuat PRODUCT baru dari template atau memakai legacy sebagai pengganti. docs/PRODUCT.md, PRODUCT-VISION.md dan BUSINESS-BACKLOG.md lokal hanya penunjuk sumber bersama.
 Baca docs/BASELINE-FEATURES.md saat merencanakan atau membangun aplikasi. Catat kemampuan dasar dan penerapannya pada proyek; jangan menganggap fitur sudah tersedia hanya karena panduannya ada. Baseline ini berasal dari blueprint lintas proyek: domain, schema, permissions, UI admin, provider, timezone, retensi dan jadwal operasional ditetapkan saat adopsi. Profil pada docs/reference/ adalah contoh pilihan, bukan kewajiban universal. Default stack dan konvensi kode tetap berlaku kecuali pengguna mengubahnya.
 Instruksi pengguna yang eksplisit mengungguli default starter. Catat perubahan keputusan yang berdampak di ADR. Jangan mengarang domain, schema, permissions, integrasi, atau hasil pengujian.
 
 ## Partner analisis dan perancangan fitur
 
-Ikuti ../seller-hub-specs/docs/FEATURE-WORKFLOW.md untuk perspektif Business Analyst/Product Owner/Architect, analisis kritis, keputusan dan acceptance criteria. Terapkan langkah implementasi melalui .agents/skills/backend-feature/SKILL.md. Standar teknis tetap lokal; fakta bisnis dan keputusan lintas aplikasi diperbarui di specs, tanpa menyalinnya ke backend.
+Untuk pekerjaan fitur, ikuti ../seller-hub-specs/docs/FEATURE-WORKFLOW.md untuk perspektif Business Analyst/Product Owner/Architect, analisis kritis, keputusan dan acceptance criteria. Terapkan langkah implementasi melalui .agents/skills/backend-feature/SKILL.md. Standar teknis tetap lokal; fakta bisnis dan keputusan lintas aplikasi diperbarui di specs, tanpa menyalinnya ke backend.
 
 ## Sumber utama aturan
 
 | Dokumen | Fungsi dan cakupan |
 | --- | --- |
 | AGENTS.md | Pintu masuk, routing dan cara bekerja agent. |
-| .agents/*.md | Tanggung jawab peran dan fokus pemeriksaan; tidak menduplikasi standar atau membuat subagent otomatis. |
 | .agents/skills/*/SKILL.md | Langkah pengerjaan tugas dan rujukan standar yang diperlukan. |
 | docs/ARCHITECTURE.md | Default stack, struktur, batas komponen, persistence, migrasi dan pola audit. |
 | docs/CODING-STANDARDS.md | Penulisan kode, penamaan file/tipe/namespace dan susunan test. |
@@ -30,21 +34,19 @@ Ikuti ../seller-hub-specs/docs/FEATURE-WORKFLOW.md untuk perspektif Business Ana
 | ../seller-hub-specs/docs/ | Produk, business rules, spesifikasi fitur, keputusan lintas aplikasi dan status BE/FE/integrasi. |
 | docs/adr/ | Alasan dan riwayat keputusan; status/pengganti menentukan penerapan terkini. |
 
-Ubah aturan pada sumber utamanya, lalu sinkronkan rujukan dan contoh yang terdampak. Skill dan panduan peran merujuk aturan tersebut, bukan menetapkan versi tandingan. Bila ditemukan konflik yang tidak terselesaikan oleh instruksi pengguna atau ADR pengganti, laporkan konflik dan tanyakan keputusan sebelum mengerjakan bagian yang bergantung padanya.
+Ubah aturan pada sumber utamanya, lalu sinkronkan rujukan dan contoh yang terdampak. Skill merujuk aturan tersebut, bukan menetapkan versi tandingan. Bila ditemukan konflik yang tidak terselesaikan oleh instruksi pengguna atau ADR pengganti, laporkan konflik dan tanyakan keputusan sebelum mengerjakan bagian yang bergantung padanya.
 
 ## Routing tugas
 - CI dan pemeriksaan otomatis: bagian Pemeriksaan CI saat adopsi proyek di docs/SETUP.md, dengan kriteria temuan pada docs/SECURITY.md.
 - Adopsi proyek atau bootstrap runtime: docs/SETUP.md; gunakan panduan ini tanpa skill bootstrap tambahan.
-- Feature backend: .agents/backend.md dan .agents/skills/backend-feature/SKILL.md.
+- Feature backend: gunakan .agents/skills/backend-feature/SKILL.md. Periksa keselarasan kontrak, controller, UseCase, Domain dan repository sesuai perubahan.
 - Endpoint atau kontrak: docs/API-CONTRACT.md dan .agents/skills/api-endpoint/SKILL.md.
-- Database: .agents/database.md dan .agents/skills/stored-procedure/SKILL.md.
-- Pengujian: mulai dari .agents/testing.md untuk memilih unit atau integration test; gunakan .agents/skills/integration-test/SKILL.md hanya jika boundary HTTP, repository atau database memang diuji.
-- Authentication, authorization, atau review keamanan: .agents/security.md dan docs/SECURITY.md.
+- Database: gunakan .agents/skills/stored-procedure/SKILL.md. Periksa parameter, result set, kompatibilitas migrasi, transaksi, audit dan pemulihan sesuai perubahan.
+- Pengujian: mulai dari docs/TESTING.md untuk memilih unit atau integration test; gunakan .agents/skills/integration-test/SKILL.md hanya jika boundary HTTP, repository atau database memang diuji.
+- Authentication, authorization, atau review keamanan: gunakan docs/SECURITY.md. Untuk review khusus, telusuri input, identitas, data dan efek samping. Laporkan lokasi, bukti, dampak dan perbaikan sesuai bagian Penanganan temuan.
 - Logging atau tracing proses: docs/LOGGING.md dan bagian Errors/logs di docs/SECURITY.md.
 
-Untuk setiap perubahan implementasi, cocokkan bagian yang terdampak dengan tabel Routing pemeriksaan keamanan di docs/SECURITY.md dan baca persyaratan yang relevan sebelum mengedit. Ini berlaku juga untuk feature biasa, endpoint, database, upload dan integrasi, tanpa menunggu permintaan review keamanan terpisah. Gabungkan pemeriksaan bila perubahan mencakup beberapa kategori; jangan memaksakan checklist yang tidak terkait. Panduan .agents/security.md dipakai untuk review keamanan khusus atau temuan yang memerlukan penelusuran lebih lanjut.
-
-File peran .agents/*.md adalah panduan yang dibaca atas arahan ini, bukan konfigurasi otomatis subagent. Jangan menjalankan delegasi hanya karena file peran tersedia.
+Untuk setiap perubahan implementasi, cocokkan bagian yang terdampak dengan tabel Routing pemeriksaan keamanan di docs/SECURITY.md dan baca persyaratan yang relevan sebelum mengedit. Ini berlaku juga untuk feature biasa, endpoint, database, upload dan integrasi, tanpa menunggu permintaan review keamanan terpisah. Gabungkan pemeriksaan bila perubahan mencakup beberapa kategori; jangan memaksakan checklist yang tidak terkait.
 
 Untuk tugas lintas bagian, backend-feature menjadi alur utama dan skill spesialis hanya dipakai pada bagian yang terdampak. Endpoint saja tidak perlu seluruh workflow feature; unit test saja tidak memerlukan integration skill. Gabungkan hasil dalam satu perubahan dan laporan; jangan memulai ulang workflow atau membaca rujukan yang sama berulang.
 
