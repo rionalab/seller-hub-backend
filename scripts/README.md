@@ -40,3 +40,10 @@ Tidak perlu menjalankan deploy lagi tepat setelah setup sukses jika tidak ada mi
 Kedua wrapper DB berhenti menunggu tombol jika gagal, sehingga error bisa dibaca saat double-click. Untuk otomasi, gunakan `deploy-db.bat --no-pause`. Opsi yang sama pada setup hanya menghilangkan jeda error; pertanyaan wizard tetap ada. Script lain tidak memiliki jeda tersebut.
 
 Detail koneksi, credential, pemeriksaan hasil dan troubleshooting: [Panduan database](../../seller-hub-specs/docs/BE/DATABASE.md).
+## Pengujian STORE-02 dan email lokal
+
+- `test-products.bat` membangun Debug lalu menjalankan 15 kelompok tes katalog HTTP/LocalDB dalam database sementara. Prasyarat sama dengan harness STORE-02. Kontrak, Postman dan breakpoint: [panduan produk](../../seller-hub-specs/docs/features/products.md).
+
+- `mail-local.bat` menjalankan SMTP development 127.0.0.1:1025 dan inbox http://127.0.0.1:8025. Node.js diperlukan. Buka terminal terpisah sebelum mengundang pegawai. Pesan hanya di memori.
+- `test-store-access.bat` membangun Debug lalu menjalankan tes HTTP + LocalDB + SMTP dengan database sementara dan cleanup otomatis. Memerlukan SDK sesuai global.json, SQL LocalDB, sqlcmd dan Node.js. Port tes 51983, 11025 dan 18025 harus kosong.
+- Setup, penggunaan UI, Postman dan breakpoint ada di [panduan STORE-02](../../seller-hub-specs/docs/features/store-access-implementation.md).

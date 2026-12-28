@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "Seller Hub — Products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "storeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "version",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login seller",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"admin\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products?page=1&pageSize=20"
+      }
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kopi\",\n  \"sku\": \"KOPI-01\",\n  \"description\": \"Kopi kemasan\",\n  \"isActive\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const p = pm.response.json().data; pm.collectionVariables.set('productId', p.id); pm.collectionVariables.set('version', p.version); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Update product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kopi Revisi\",\n  \"sku\": \"KOPI-01\",\n  \"description\": \"Kopi kemasan\",\n  \"isActive\": true,\n  \"version\": {{version}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const p = pm.response.json().data; pm.collectionVariables.set('productId', p.id); pm.collectionVariables.set('version', p.version); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deactivate product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kopi Revisi\",\n  \"sku\": \"KOPI-01\",\n  \"description\": \"Kopi kemasan\",\n  \"isActive\": false,\n  \"version\": {{version}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code < 300) { const p = pm.response.json().data; pm.collectionVariables.set('productId', p.id); pm.collectionVariables.set('version', p.version); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read prices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/prices",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('version', pm.response.json().data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save simple IDR price",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/prices",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": {{version}},\n  \"price\": 45000,\n  \"variants\": []\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('version', pm.response.json().data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Save variant prices",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/prices",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": {{version}},\n  \"price\": null,\n  \"variants\": [\n    {\n      \"name\": \"250 g\",\n      \"price\": 45000,\n      \"isActive\": true\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('version', pm.response.json().data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read inventory",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/inventory",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('inventoryRevision',pm.response.json().data.revision);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open inventory",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/inventory",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"{{$guid}}\",\n  \"revision\": {{inventoryRevision}},\n  \"action\": \"open\",\n  \"unit\": \"kg\",\n  \"digits\": 3,\n  \"quantity\": 5,\n  \"reason\": \"Hitung awal\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('inventoryRevision',pm.response.json().data.revision);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/products/{{productId}}/inventory",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"{{$guid}}\",\n  \"revision\": {{inventoryRevision}},\n  \"action\": \"out\",\n  \"quantity\": 1.25,\n  \"reason\": \"Pengeluaran toko\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('inventoryRevision',pm.response.json().data.revision);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

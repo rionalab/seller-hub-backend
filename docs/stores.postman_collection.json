@@ -1,0 +1,379 @@
+{
+  "info": {
+    "name": "Seller Hub — STORE-02 local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Manual requests. Use local variables for passwords/tokens. Login with correct actor first. Cookie jar supplies session. See specs/docs/features/store-access-implementation.md for statuses, response shapes, debug and version handling."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "storeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "membershipId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invitationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "version",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "inviteEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invitationToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPassword",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login Seller",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"admin\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sesi aktif",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Daftar toko",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Buat toko",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/stores",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Toko Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Akses sendiri",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/access",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Daftar pegawai",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/memberships?page=1",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Ubah role dan izin",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/memberships/{{membershipId}}",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roleCode\": \"manager\",\n  \"permissionCodes\": [\n    \"orders.read\",\n    \"shipping.manage\"\n  ],\n  \"version\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cabut akses pegawai",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/memberships/{{membershipId}}?version={{version}}",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Daftar undangan",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/invitations?page=1",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Undang pegawai",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/invitations",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{inviteEmail}}\",\n  \"roleCode\": \"staff\",\n  \"permissionCodes\": [\n    \"orders.read\",\n    \"payments.confirm\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Kirim ulang",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/invitations/{{invitationId}}/resends?version={{version}}",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Cabut undangan",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/stores/{{storeId}}/invitations/{{invitationId}}?version={{version}}",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Preview undangan",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/invitations/previews",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{invitationToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Terima akun lama",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/invitations/acceptances",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{invitationToken}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Terima akun baru",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/invitations/acceptances",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{invitationToken}}\",\n  \"name\": \"Pegawai Baru\",\n  \"password\": \"{{newPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": [
+          {
+            "key": "X-Seller-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "response": []
+    }
+  ]
+}
